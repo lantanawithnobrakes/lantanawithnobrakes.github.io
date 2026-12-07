@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabelLab: product case study — Yernur Galym</title>
+  <meta name="description" content="Case study: LabelLab, a team hackathon product for people preparing for AI-evaluation work. The problem, product decisions, an interactive prototype, the commercial model, go-to-market and analytics, with what is real, simulated and illustrative.">
+  <meta name="author" content="Yernur Galym">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LabelLab — product case study">
+  <meta property="og:description" content="A team hackathon product for people preparing for AI-evaluation work: problem, product decisions, a public demo, unit economics and launch plan, with clear labels on what is simulated or illustrative.">
+  <meta property="og:image" content="https://lantanawithnobrakes.github.io/assets/img/og-image.png">
+  <meta property="og:url" content="https://lantanawithnobrakes.github.io/projects/labellab.html">
+  <link rel="canonical" href="https://lantanawithnobrakes.github.io/projects/labellab.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-page="projects">
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Yernur Galym, home">
+      <span class="brand-name">Yernur Galym</span>
+      <span class="brand-role">Strategy · Product · Applied AI</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="../work.html">Selected work</a></li>
+        <li><a href="../research/kazakhstan-gdp.html">Research</a></li>
+        <li><a href="../credentials.html">Credentials</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main">
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Flagship project · Product case study · Team hackathon</span>
+      <h1>LabelLab</h1>
+      <p class="lede">A practice platform for people who want paid work evaluating AI answers. Learners find their level, practise realistic evaluation tasks with feedback, and check they are ready before a platform's qualification test. Built by a team in a product hackathon as a pitch, a financial model and a clickable prototype.</p>
+      <dl class="facts">
+        <div><dt>Context</dt><dd>Team product hackathon · November 2026 · Team: Case Club</dd></div>
+        <div><dt>My role</dt><dd>Financial model and commercial strategy, storyline, slide design and the interactive prototype. <a href="#contribution">Details</a></dd></div>
+        <div><dt>What exists</dt><dd>Pitch deck, three-year financial model, single-file browser prototype</dd></div>
+        <div><dt>Status</dt><dd><span class="status status-frozen">Prototype</span> Not deployed · no users</dd></div>
+      </dl>
+      <div class="actions" style="margin:28px 0 8px">
+        <a class="btn btn-primary" href="../demos/labellab/index.html">Open the interactive demo</a>
+      </div>
+      <dl class="brief" aria-label="Case study in 30 seconds">
+        <div><dt>Problem</dt><dd>Annotation and AI-evaluation platforms pay for careful judgment but screen applicants with tests. Newcomers do not know the standards, have nowhere realistic to practise and cannot tell whether they are ready. <a href="#problem">More</a></dd></div>
+        <div><dt>What the team built</dt><dd>A learn, practise, prove product: a skill diagnostic, a 28-day plan, pairwise comparison tasks with explanations, a mock assessment and an exportable skills portfolio. <a href="#demo">Try it</a></dd></div>
+        <div><dt>Key decisions</dt><dd>Practice first, not course first. A free practice test, then a low monthly entry price. Weekly active learners as the north-star metric, not visits. No step up in spend until conversion and retention gates are met. <a href="#product">Decisions</a></dd></div>
+        <div><dt>Commercial case (illustrative)</dt><dd>Base-case model: $355K net revenue in Year 1, rising to $2.20M in Year 3. Lifetime contribution $80 against a $41 acquisition cost: 1.9×, below the model's own 3× target. <a href="#commercial">Unit economics</a></dd></div>
+        <div><dt>What is not real</dt><dd>No users, revenue or retention. The coach is rule-based, with no AI model. Progress stays in the browser. Rankings, peer reviews, credits and payments are simulated. <a href="#status">Status</a></dd></div>
+        <div><dt>Why it matters for a product role</dt><dd>Taking a product from a user problem to a testable prototype, pricing, unit economics, a gated launch plan and a metric that measures learning rather than traffic.</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap section" style="padding-top:48px">
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem &amp; customer</a></li>
+          <li><a href="#product">Product decisions</a></li>
+          <li><a href="#demo">Interactive demo</a></li>
+          <li><a href="#commercial">Commercial model</a></li>
+          <li><a href="#growth">Growth strategy</a></li>
+          <li><a href="#analytics">Analytics &amp; North Star</a></li>
+          <li><a href="#status">Status &amp; limits</a></li>
+          <li><a href="#contribution">Contribution</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <section class="cs-section" id="overview" aria-labelledby="ov-h">
+          <span class="eyebrow">Overview</span>
+          <h2 id="ov-h">Practise the test before the test</h2>
+          <div class="prose">
+            <p>AI companies pay people to compare model answers, spot hallucinations and judge reasoning. The work is open to non-specialists, but getting in usually means passing an assessment that newcomers have no way to rehearse. LabelLab is the team's answer: a structured route from a first skills check to being ready for a qualification test.</p>
+            <p>The hackathon output had three parts: a ten-slide pitch, a monthly three-year financial model and a working single-file prototype. This page shows a cleaned-up public copy of the prototype and the model's figures reconciled to the slides. It also says plainly what was simulated or assumed.</p>
+          </div>
+          <div class="callout info">
+            <p><strong>How to read this page.</strong> The prototype is an independent educational product prototype created as part of a team hackathon project. It is not a live service and is not affiliated with any annotation platform. Every revenue, cost and customer figure is a base-case model output, not a result.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="problem" aria-labelledby="pr-h">
+          <span class="eyebrow">Market problem and target customer</span>
+          <h2 id="pr-h">The opportunity is visible. The route in is not.</h2>
+          <div class="prose">
+            <p>The target customer in the pitch is a US adult aged 25 to 45: comfortable online, looking for flexible extra income and new to AI evaluation. The deck itself marks this persona, and the three gaps below, as hypotheses based on the platforms' published requirements.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card"><span class="eyebrow">Knowledge gap</span><h3>Unclear standards</h3><p>Newcomers do not know how an evaluator is expected to judge helpfulness, accuracy, safety and instruction-following.</p></div>
+            <div class="card"><span class="eyebrow">Practice gap</span><h3>Nowhere to rehearse</h3><p>There is no realistic, low-stakes way to practise the task formats before a test that may only be taken once.</p></div>
+            <div class="card"><span class="eyebrow">Feedback gap</span><h3>No sense of readiness</h3><p>Applicants cannot see why an answer was wrong or whether they are ready to apply.</p></div>
+          </div>
+          <div class="prose">
+            <p>Market size was estimated top-down in the model: 92M US adults aged 25 to 44, of whom 44% are open to freelance work (40.5M), of whom 6% already earn from online tasks (5.52M). These are proxy estimates from three public sources, one of them marked as dated in the model itself. They are not a validated addressable market. The deck's "Why now" slide also quotes an industry market-size range that could not be traced to a primary source, so that slide is not shown here.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="product" aria-labelledby="pd-h">
+          <span class="eyebrow">Product decisions and learning journey</span>
+          <h2 id="pd-h">Learn, practise, prove</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Main product decisions, as reflected in the deck and prototype, and the default each one rules out</caption>
+              <thead><tr><th scope="col">Decision</th><th scope="col">Instead of</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Practice first</th><td>A video course with quizzes</td><td>The barrier is a performance test, so the core loop is doing assessment-shaped tasks and getting an explanation, not watching content.</td></tr>
+                <tr><th scope="row">Diagnostic before the plan</th><td>One fixed curriculum</td><td>A short skills check sets a starting level before the learner begins a structured 28-day plan.</td></tr>
+                <tr><th scope="row">Explain every answer</th><td>Score only</td><td>Each task shows the reference judgment and why, which closes the feedback gap.</td></tr>
+                <tr><th scope="row">Mock assessment and portfolio</th><td>Completion certificates</td><td>"Prove" means a readiness check and a record of skill-by-skill accuracy, not a badge for finishing.</td></tr>
+                <tr><th scope="row">Free test, then a low monthly price</th><td>A large upfront course fee</td><td>A free practice test produces a gap report. Paying starts at $19 for the first four weeks, then $29 a month.</td></tr>
+                <tr><th scope="row">Reputation features later</th><td>Rankings and peer review at launch</td><td>Rankings, peer review and capped LabelCredits rewards were planned for retention, after the core loop proved itself.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <p>The learning journey has five stages: <strong>Discover</strong> (skill diagnostic), <strong>Learn</strong> (28-day plan), <strong>Practise</strong> (task simulator), <strong>Validate</strong> (mock assessment) and <strong>Advance</strong> (harder skills). The first four exist in the prototype. Advanced unlocks are planned.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="demo" aria-labelledby="dm-h">
+          <span class="eyebrow">Interactive demo</span>
+          <h2 id="dm-h">Try the prototype in three minutes</h2>
+          <div class="actions" style="margin:0 0 22px">
+            <a class="btn btn-primary" href="../demos/labellab/index.html">Open the interactive demo</a>
+          </div>
+          <div class="prose">
+            <ol>
+              <li>Open <strong>Skill diagnostic</strong> and answer the five questions to get a starting level.</li>
+              <li>Go to <strong>Benchmark Arena</strong>, compare two model answers, submit, and read the reference judgment.</li>
+              <li>Open the <strong>28-day roadmap</strong> and complete a day.</li>
+              <li>Take the <strong>Qualification assessment</strong> (eight questions).</li>
+              <li>Open <strong>Portfolio</strong> and export your record as a text file.</li>
+            </ol>
+          </div>
+          <div class="callout">
+            <p><strong>What the demo is.</strong> A copy of the team's prototype, prepared for public viewing. It runs entirely in your browser, makes no network requests and stores progress only on your device. The banner's <strong>Reset demo</strong> button clears everything. Rankings, peer reviews, credits and the Pro plan use sample data, and no payment is ever taken.</p>
+          </div>
+          <div class="prose">
+            <h3>Changes made for the public copy</h3>
+            <ul>
+              <li>Added a banner stating what the prototype is, a link back here and a full reset.</li>
+              <li>Removed an optional email field (it was stored only on the device) and two web-font imports, which were the prototype's only outside requests.</li>
+              <li>Balanced the answer key. In the original, the reference answer was always option A, so always picking A scored 100%. Six tasks now have B as the reference, with their explanations swapped to match.</li>
+              <li>Renamed the "global" ranking to a demo ranking, because it compares you with five sample names.</li>
+            </ul>
+          </div>
+        </section>
+
+
+        <section class="cs-section" id="commercial" aria-labelledby="cm-h">
+          <span class="eyebrow">Commercial model · illustrative</span>
+          <h2 id="cm-h">What one paying learner is worth, on the model's assumptions</h2>
+          <div class="prose">
+            <p>Pricing starts with a free practice test. The paid plan is $19 for the first four weeks, then $29 a month. Planned extras are a three-month sprint ($45, renewing at $69), content packs and certificates ($12 to $39), an unlimited AI coach (+$5 a month) and a $7-a-month "Stay Sharp" membership.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Lifetime economics per paying learner, base case (steady state)</caption>
+              <thead><tr><th scope="col">Component</th><th scope="col">Per payer</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Monthly subscription</th><td>$59.19</td></tr>
+                <tr><th scope="row">Three-month sprint</th><td>$30.60</td></tr>
+                <tr><th scope="row">Stay Sharp membership</th><td>$5.25</td></tr>
+                <tr><th scope="row">Add-ons</th><td>$12.12</td></tr>
+                <tr><th scope="row">Credits and refunds</th><td>−$6.48</td></tr>
+                <tr><th scope="row">Net lifetime revenue</th><td><strong>$100.68</strong></td></tr>
+                <tr><th scope="row">Lifetime cost to serve</th><td>−$21.19</td></tr>
+                <tr><th scope="row">Lifetime contribution (LTV)</th><td><strong>$79.48</strong></td></tr>
+                <tr><th scope="row">Blended acquisition cost (CAC, Year 3)</th><td>$41.01</td></tr>
+                <tr><th scope="row">LTV / CAC</th><td><strong>1.94×</strong></td></tr>
+                <tr><th scope="row">CAC payback</th><td>≈ 2.1 months of contribution</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Three-year base case from the team's monthly model</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Net revenue</th><td>$355K</td><td>$1.29M</td><td>$2.20M</td></tr>
+                <tr><th scope="row">EBITDA</th><td>−$290K</td><td>−$288K</td><td>−$228K</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <p><strong>Read with care.</strong> Every figure on this page reconciles to the model, and the selected slides match it. But:</p>
+            <p>LTV/CAC of 1.9× is below the 3× target the model sets for itself. Paid social alone, the largest channel, gives a CAC of about $44 and a ratio of about 1.8×.</p>
+            <p>LTV is a steady-state figure, while CAC is the Year-3 blend of paid, creator, organic and referral channels. They describe different periods.</p>
+            <p>EBITDA is negative in all three years, no month turns positive within 36 months, and the model assumes $950K of pre-seed funding against a peak cumulative loss of about $807K.</p>
+            <p>The full deck's revenue-bridge slide was headed "$335k", while its own bridge and the model both give $355K. That slide is not shown, and $355K is used throughout.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="growth" aria-labelledby="gr-h">
+          <span class="eyebrow">Growth strategy · proposed</span>
+          <h2 id="gr-h">Start small. Scale only what clears a gate.</h2>
+          <div class="grid-3">
+            <div class="card"><span class="eyebrow">Phase 1 · two months before launch</span><h3>Validate</h3><p>Reach AI-work communities, interview applicants, launch the free practice test and pre-sell early-bird subscriptions.</p><p><strong>Gate to launch:</strong> 1,000+ free tests completed and 100+ prepaid early-bird subscribers.</p></div>
+            <div class="card"><span class="eyebrow">Phase 2 · months 1 to 6</span><h3>Prove</h3><p>Partner with niche creators, test paid ads, measure free-to-paid conversion and early retention, and check willingness to pay.</p><p><strong>Gate to scale:</strong> 8%+ free-to-paid conversion and 55%+ month-one paid retention, across two monthly cohorts in a row.</p></div>
+            <div class="card"><span class="eyebrow">Phase 3 · month 7 onwards</span><h3>Scale</h3><p>Add retargeting, referrals, peer review and rewards. Track CAC and LTV by channel and raise budgets step by step.</p><p><strong>Gate to keep scaling:</strong> LTV above CAC, channel by channel.</p></div>
+          </div>
+          <div class="prose">
+            <p>In the base case, Year 1 brings about 58,100 free sign-ups (30,000 from paid social, 18,000 from creators, 9,400 organic and waitlist, 600 referrals). At 9% conversion that is about 5,200 paying learners. These are modelled inputs, not forecasts the team tested. The 9% assumption sits just above the 8% gate the plan sets for scaling.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="analytics" aria-labelledby="an-h">
+          <span class="eyebrow">Analytics and North Star Metric</span>
+          <h2 id="an-h">Measure learning, not visits</h2>
+          <div class="prose">
+            <p>The north-star metric is <strong>weekly active learners</strong>: unique users who complete at least one AI-evaluation task in seven days. A completed task is the smallest unit of practice that builds skill, so the metric rises only when people actually learn. Page views or sign-ups would rise with marketing alone.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Funnel and supporting measures</caption>
+              <thead><tr><th scope="col">Stage</th><th scope="col">Funnel step</th><th scope="col">Measure</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Activation</th><td>Visit → start → complete a first task</td><td>First-task completion rate</td></tr>
+                <tr><th scope="row">Engagement</th><td>Complete</td><td>Tasks per active learner</td></tr>
+                <tr><th scope="row">Retention</th><td>Return to practise again</td><td>D1 / D7 / D30 return rate</td></tr>
+                <tr><th scope="row">Monetisation</th><td>Pro intent</td><td>Free-to-paid conversion</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <p>This is a measurement plan. The prototype has no analytics or event tracking, and no metric has been measured.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="status" aria-labelledby="st-h">
+          <span class="eyebrow">Implementation status and limitations</span>
+          <h2 id="st-h">What works, what is simulated, what is planned</h2>
+          <div class="prose">
+            <p>Each journey below was tested in a browser on the public copy, starting from empty storage.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Feature status in the public demo</caption>
+              <thead><tr><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Academy and lessons</th><td><span class="status status-prod">Works locally</span></td><td>Learning paths and lesson content.</td></tr>
+                <tr><th scope="row">Skill diagnostic</th><td><span class="status status-prod">Works locally</span></td><td>Five questions; sets a starting level.</td></tr>
+                <tr><th scope="row">28-day roadmap</th><td><span class="status status-prod">Works locally</span></td><td>Days can be completed and are tracked.</td></tr>
+                <tr><th scope="row">Benchmark Arena</th><td><span class="status status-prod">Works locally</span></td><td>Twelve pairwise tasks with reference judgments and XP.</td></tr>
+                <tr><th scope="row">Annotation lab and rubric studio</th><td><span class="status status-prod">Works locally</span></td><td>The rubric studio averages your scores. It does not compare them with a reference.</td></tr>
+                <tr><th scope="row">Qualification assessment</th><td><span class="status status-prod">Works locally</span></td><td>Eight questions, reused from the first eight practice tasks.</td></tr>
+                <tr><th scope="row">Progress analytics and portfolio</th><td><span class="status status-prod">Works locally</span></td><td>Skill-by-skill accuracy; text export and JSON backup.</td></tr>
+                <tr><th scope="row">Coach</th><td><span class="status status-frozen">Rule-based</span></td><td>Keyword matching against a fixed set of answers. No language model.</td></tr>
+                <tr><th scope="row">Ranking</th><td><span class="status status-frozen">Simulated</span></td><td>You against five sample names.</td></tr>
+                <tr><th scope="row">Peer review</th><td><span class="status status-frozen">Simulated</span></td><td>Sample reviews; unlocked by practice accuracy.</td></tr>
+                <tr><th scope="row">LabelCredits and Pro plan</th><td><span class="status status-frozen">Simulated</span></td><td>No money moves; credits cap at $6.</td></tr>
+                <tr><th scope="row">Accounts, back end, payments</th><td><span class="status status-plan">Not built</span></td><td>Single user per browser; nothing is stored on a server.</td></tr>
+                <tr><th scope="row">Analytics and advanced unlocks</th><td><span class="status status-plan">Planned</span></td><td>See the measurement plan above.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="limit-list prose">
+            <li>No production deployment, users, revenue, retention or learning outcomes are claimed.</li>
+            <li>The task bank is small: twelve practice tasks, and the mock assessment reuses eight of them, so it measures recall as much as readiness.</li>
+            <li>The in-app "reset progress" control clears task results only. The banner's Reset demo button clears everything.</li>
+            <li>The market sizing is a chain of proxy estimates, and the persona and gaps are hypotheses, as the deck notes. Applicant interviews were part of the proposed launch plan.</li>
+            <li>The commercial figures are one base case of a team model. No sensitivity analysis is shown here.</li>
+          </ul>
+        </section>
+
+        <section class="cs-section" id="contribution" aria-labelledby="co-h">
+          <span class="eyebrow">Individual contribution and team attribution</span>
+          <h2 id="co-h">My part in a team entry</h2>
+          <div class="prose">
+            <p>LabelLab was a team entry to a product hackathon, submitted by the team Case Club. Within the team, I personally completed:</p>
+            <ul>
+              <li><strong>Financial modelling and commercial strategy:</strong> the three-year monthly model and its commercial assumptions (pricing, funnel, acquisition cost and cost base).</li>
+              <li><strong>Presentation storyline and analytical structure:</strong> the order of the pitch and the argument each slide makes.</li>
+              <li><strong>Presentation design:</strong> the deck's visual system and execution.</li>
+              <li><strong>Interactive prototype:</strong> the clickable HTML prototype, developed with AI coding assistants.</li>
+            </ul>
+            <p>This page does not describe my teammates' contributions or speak for them, and it does not publish their names.</p>
+            <p>For this portfolio I also reconciled the model to the slides, prepared the public copy of the demo and wrote this case study.</p>
+          </div>
+        </section>
+
+        <a class="next-link" href="../work.html"><span>More work</span><strong>Selected work →</strong></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Yernur Galym. Independent projects shown here are personal work. They are not affiliated with, endorsed by or derived from the confidential materials of any employer or consulting firm.</p>
+      <p>Demonstrations use synthetic data. No analytics, cookies or third-party scripts.</p>
+    </div>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../work.html">Selected work</a></li>
+      <li><a href="../research/kazakhstan-gdp.html">Research</a></li>
+      <li><a href="../credentials.html">Credentials</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="https://www.linkedin.com/in/yernoontis/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- /@footer -->
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
