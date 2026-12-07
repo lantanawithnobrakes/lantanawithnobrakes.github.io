@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelling Kazakhstan's GDP with Differential Equations — Yernur Galym</title>
+  <meta name="description" content="Research summary: a regression-based differential equation model of Kazakhstan's GDP, 1993–2025, estimated by nonlinear least squares. Nazarbayev University capstone, April 2026.">
+  <meta name="author" content="Yernur Galym">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Modeling Real GDP in Kazakhstan Using Regression-Based Differential Equations">
+  <meta property="og:description" content="Nazarbayev University capstone, April 2026, by Yernur Galym and Abdizhan Zhapan. Published title shown; a later source check found the data are nominal GDP.">
+  <meta property="og:image" content="https://lantanawithnobrakes.github.io/assets/img/og-image.png">
+  <meta property="og:url" content="https://lantanawithnobrakes.github.io/research/kazakhstan-gdp.html">
+  <link rel="canonical" href="https://lantanawithnobrakes.github.io/research/kazakhstan-gdp.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+    .eq { font-family: var(--font-display); font-size: 1.25rem; text-align: center; padding: 18px; margin: 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; white-space: nowrap; }
+    .eq i { font-style: italic; }
+  </style>
+</head>
+<body data-page="research">
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Yernur Galym, home">
+      <span class="brand-name">Yernur Galym</span>
+      <span class="brand-role">Strategy · Product · Applied AI</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../research/kazakhstan-gdp.html" aria-current="page">Research</a></li>
+        <li><a href="../credentials.html">Credentials</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main">
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Project 03 · Research · Nazarbayev University</span>
+      <h1>Modeling Real GDP in Kazakhstan Using Regression-Based Differential Equations</h1>
+      <p class="lede">A continuous-time model of how Kazakhstan's log GDP evolves, fitted to annual data from 1993 to 2025. It describes the path well within the sample. This page reports the published results and a later check of the underlying data series that changes how they should be read.</p>
+      <dl class="facts">
+        <div><dt>Authors</dt><dd>Yernur Galym and Abdizhan Zhapan</dd></div>
+        <div><dt>Institution</dt><dd>Nazarbayev University, capstone project</dd></div>
+        <div><dt>Date</dt><dd>April 2026</dd></div>
+        <div><dt>Paper</dt><dd><a href="https://nur.nu.edu.kz/server/api/core/bitstreams/7ca3ff2d-043c-452d-b8fc-30ed8cbc0488/content" rel="noopener">Full text (PDF, 22 pages)</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap section" style="padding-top:48px">
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#data-note">Data-series check</a></li>
+          <li><a href="#problem">Research problem</a></li>
+          <li><a href="#method">Methodology</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="#selection">Model selection</a></li>
+          <li><a href="#fit">Fit and diagnostics</a></li>
+          <li><a href="#robustness">Robustness check</a></li>
+          <li><a href="#findings">Findings</a></li>
+          <li><a href="#limits">Limitations</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <div class="callout info" style="margin-top:0">
+          <p><strong>In-sample versus out-of-sample.</strong> Every fit statistic on this page (RMSE, R², AIC, BIC) is <strong>in-sample</strong>: the model is estimated and evaluated on the same 1993–2025 data. The paper does not hold out any years or report forecast errors, so it contains <strong>no out-of-sample measure of forecasting accuracy</strong>. Its 2026–2030 values are model-based extrapolations of the fitted path, which the authors explicitly say are not structural forecasts.</p>
+        </div>
+
+        <div class="callout warn" id="data-note">
+          <p><strong>Published title versus verified data series.</strong> The paper's title and text describe <em>real</em> GDP in constant tenge, and cite the World Bank series for GDP in constant local currency. A check I ran after publication (7 December 2026) found that all 33 observations used in the estimation match the World Bank series for GDP in <strong>current</strong> local currency exactly, not the constant-price series. The model was therefore estimated on <strong>nominal GDP</strong>. The title is quoted as published and the paper is unchanged; the results below should be read as describing nominal GDP, whose growth includes inflation. Nothing on this page is a claim about real GDP or real growth. <a href="#data">See the evidence</a>.</p>
+        </div>
+
+        <section class="cs-section" id="problem" aria-labelledby="p-h">
+          <span class="eyebrow">Research problem</span>
+          <h2 id="p-h">Can a continuous-time equation describe an annual series?</h2>
+          <div class="prose">
+            <p>GDP is recorded once a year, but economic activity evolves continuously. The paper asks whether a differential-equation model can reproduce Kazakhstan's historical GDP path in a way that is both accurate and interpretable.</p>
+            <p>The aim is description, not causal identification. The model does not estimate the effect of oil prices, investment or policy. It estimates a law of motion for the series itself, with parameters that have a clear dynamic meaning.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="method" aria-labelledby="m-h">
+          <span class="eyebrow">Methodology</span>
+          <h2 id="m-h">A first-order equation with polynomial forcing</h2>
+          <div class="prose">
+            <p>With <i>u</i>(<i>t</i>) as log GDP, the baseline model is</p>
+          </div>
+          <p class="eq" role="math" aria-label="d u by d t plus a times u of t equals P m of t, where P m is a polynomial of degree m"><i>du</i>/<i>dt</i> + <i>a</i>·<i>u</i>(<i>t</i>) = <i>P<sub>m</sub></i>(<i>t</i>),&nbsp;&nbsp; <i>P<sub>m</sub></i>(<i>t</i>) = <i>b</i><sub>0</sub> + <i>b</i><sub>1</sub><i>t</i> + … + <i>b<sub>m</sub></i><i>t<sup>m</sup></i></p>
+          <div class="prose">
+            <ul>
+              <li><strong>Closed-form solution.</strong> Solved with an integrating factor, so the model is estimated through its explicit solution rather than through derivatives approximated from annual data.</li>
+              <li><strong>Interpretable adjustment.</strong> Rewritten as adjustment towards a target path <i>P<sub>m</sub></i>(<i>t</i>)/<i>a</i>, the coefficient <i>a</i> measures how fast deviations fade. A positive <i>a</i> means the effect of the initial condition decays.</li>
+              <li><strong>Estimation.</strong> Nonlinear least squares, minimising the squared gaps between observed and fitted log GDP, since <i>a</i> enters through exponential terms.</li>
+              <li><strong>Selection.</strong> Constant, linear and quadratic forcing terms compared on RMSE, R², AIC, BIC and interpretability.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-section" id="data" aria-labelledby="d-h">
+          <span class="eyebrow">Data</span>
+          <h2 id="d-h">33 annual observations</h2>
+          <div class="prose">
+            <p>Annual GDP for Kazakhstan, 1993–2025, from the World Bank's World Development Indicators (accessed April 2026), in million tenge and modelled in logs. Time is indexed with <i>t</i> = 0 in 1993.</p>
+            <p><strong>Which series?</strong> The paper cites GDP in constant local currency (indicator <code>NY.GDP.MKTP.KN</code>). I compared the replication dataset, year by year, with both World Bank series as published in the 11 November 2026 release. Every one of the 33 values equals GDP in current local currency (<code>NY.GDP.MKTP.CN</code>) to the last digit. None matches the constant-price series, which uses 2005 prices and coincides with the current-price series only in 2005, its base year.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Replication data against the two World Bank series (trillion tenge)</caption>
+              <thead><tr><th scope="col">Year</th><th scope="col" class="num">Paper data</th><th scope="col" class="num">Current (CN)</th><th scope="col" class="num">Constant 2005 (KN)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1993</th><td class="num">0.029</td><td class="num">0.029</td><td class="num">5.11</td></tr>
+                <tr><th scope="row">1994</th><td class="num">0.423</td><td class="num">0.423</td><td class="num">4.47</td></tr>
+                <tr><th scope="row">1995</th><td class="num">1.014</td><td class="num">1.014</td><td class="num">4.10</td></tr>
+                <tr><th scope="row">2005</th><td class="num">7.59</td><td class="num">7.59</td><td class="num">7.59</td></tr>
+                <tr><th scope="row">2023</th><td class="num">119.44</td><td class="num">119.44</td><td class="num">16.31</td></tr>
+                <tr><th scope="row">2024</th><td class="num">136.69</td><td class="num">136.69</td><td class="num">17.12</td></tr>
+                <tr><th scope="row">2025</th><td class="num">159.56</td><td class="num">159.56</td><td class="num">18.24</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <p>The early years make the difference plain. From 1993 to 1994 the data rise 14.4 times, while constant-price GDP fell by 13%: that was a period of very high inflation. In 2025 the data grow 16.7%, against real growth of 6.5%.</p>
+            <p><strong>Remaining uncertainty.</strong> I compared the data against the November 2026 release, not the April 2026 release the authors used. Revisions could change individual values, but they cannot explain an exact match with the current-price series in all 33 years and a gap of up to 174 times from the constant-price series. I therefore treat the series as nominal with high confidence.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="selection" aria-labelledby="s-h">
+          <span class="eyebrow">Model selection</span>
+          <h2 id="s-h">The quadratic specification wins on every criterion</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Table 1 of the paper: candidate models (in-sample, log GDP)</caption>
+              <thead><tr><th scope="col">Forcing term</th><th scope="col" class="num">â</th><th scope="col" class="num">RMSE</th><th scope="col" class="num">R²</th><th scope="col" class="num">AIC</th><th scope="col" class="num">BIC</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Constant</th><td class="num">0.0611</td><td class="num">0.4159</td><td class="num">0.9530</td><td class="num">41.7480</td><td class="num">46.2375</td></tr>
+                <tr><th scope="row">Linear</th><td class="num">1.1959</td><td class="num">0.1860</td><td class="num">0.9906</td><td class="num">−9.3692</td><td class="num">−3.3832</td></tr>
+                <tr class="is-preferred"><th scope="row">Quadratic (preferred)</th><td class="num">1.8232</td><td class="num">0.1075</td><td class="num">0.9969</td><td class="num">−43.5351</td><td class="num">−36.0526</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <p>AIC and BIC penalise the extra parameters, and they still favour the quadratic model by a wide margin. The estimated adjustment coefficient is positive (â = 1.8232), which is consistent with stabilising adjustment. The paper reads it as an <em>average</em> adjustment speed over the sample, not as a structural constant.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Table 2 of the paper: parameters of the preferred quadratic model</caption>
+              <thead><tr><th scope="col">Parameter</th><th scope="col" class="num">Estimate</th><th scope="col">Interpretation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">â</th><td class="num">1.8232</td><td>Average adjustment speed over the sample</td></tr>
+                <tr><th scope="row">Ĉ or û₀</th><td class="num">10.2835</td><td>Initial condition or integration constant</td></tr>
+                <tr><th scope="row">b̂₀</th><td class="num">24.4226</td><td>Baseline component of the forcing term</td></tr>
+                <tr><th scope="row">b̂₁</th><td class="num">0.4478</td><td>Linear trend component</td></tr>
+                <tr><th scope="row">b̂₂</th><td class="num">−0.0043</td><td>Curvature of the forcing term</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="cs-section" id="fit" aria-labelledby="f-h">
+          <span class="eyebrow">Research visualisation</span>
+          <h2 id="f-h">A close fit, with structure left in the residuals</h2>
+          <figure class="figure">
+            <div class="frame">
+<!-- @gdp-fit -->
+<svg class="diagram" viewBox="0 0 760 380" role="img" aria-labelledby="fit-t fit-d">
+<title id="fit-t">Observed and fitted log nominal GDP, Kazakhstan, 1993–2025</title>
+<desc id="fit-d">Annual observations of log nominal GDP (current tenge) from 1993 to 2025 as dots, with the fitted path of the preferred quadratic-forcing model as a line. The fit tracks the series closely over the sample; this is an in-sample fit, not a forecast test.</desc>
+<line class="d-grid" x1="56" x2="740" y1="336.0" y2="336.0"/>
+<text class="d-muted" x="46" y="340.0" font-size="11" text-anchor="end">10</text>
+<line class="d-grid" x1="56" x2="740" y1="266.7" y2="266.7"/>
+<text class="d-muted" x="46" y="270.7" font-size="11" text-anchor="end">12</text>
+<line class="d-grid" x1="56" x2="740" y1="197.3" y2="197.3"/>
+<text class="d-muted" x="46" y="201.3" font-size="11" text-anchor="end">14</text>
+<line class="d-grid" x1="56" x2="740" y1="128.0" y2="128.0"/>
+<text class="d-muted" x="46" y="132.0" font-size="11" text-anchor="end">16</text>
+<line class="d-grid" x1="56" x2="740" y1="58.7" y2="58.7"/>
+<text class="d-muted" x="46" y="62.7" font-size="11" text-anchor="end">18</text>
+<text class="d-muted" x="98.8" y="356" font-size="11" text-anchor="middle">1995</text>
+<text class="d-muted" x="205.6" y="356" font-size="11" text-anchor="middle">2000</text>
+<text class="d-muted" x="312.5" y="356" font-size="11" text-anchor="middle">2005</text>
+<text class="d-muted" x="419.4" y="356" font-size="11" text-anchor="middle">2010</text>
+<text class="d-muted" x="526.2" y="356" font-size="11" text-anchor="middle">2015</text>
+<text class="d-muted" x="633.1" y="356" font-size="11" text-anchor="middle">2020</text>
+<text class="d-muted" x="740.0" y="356" font-size="11" text-anchor="middle">2025</text>
+<path class="d-line-fit" d="M56.0 326.2 L77.4 231.1 L98.8 208.8 L120.1 198.4 L141.5 190.0 L162.9 182.0 L184.2 174.3 L205.6 166.8 L227.0 159.4 L248.4 152.2 L269.8 145.1 L291.1 138.2 L312.5 131.5 L333.9 125.0 L355.2 118.6 L376.6 112.3 L398.0 106.3 L419.4 100.4 L440.8 94.6 L462.1 89.0 L483.5 83.6 L504.9 78.4 L526.2 73.3 L547.6 68.4 L569.0 63.6 L590.4 59.0 L611.8 54.6 L633.1 50.3 L654.5 46.2 L675.9 42.3 L697.2 38.5 L718.6 34.9 L740.0 31.4"/>
+<circle class="d-line-obs" cx="56.0" cy="326.0" r="3.2"/>
+<circle class="d-line-obs" cx="77.4" cy="233.5" r="3.2"/>
+<circle class="d-line-obs" cx="98.8" cy="203.2" r="3.2"/>
+<circle class="d-line-obs" cx="120.1" cy="191.7" r="3.2"/>
+<circle class="d-line-obs" cx="141.5" cy="185.9" r="3.2"/>
+<circle class="d-line-obs" cx="162.9" cy="184.7" r="3.2"/>
+<circle class="d-line-obs" cx="184.2" cy="179.4" r="3.2"/>
+<circle class="d-line-obs" cx="205.6" cy="170.6" r="3.2"/>
+<circle class="d-line-obs" cx="227.0" cy="162.9" r="3.2"/>
+<circle class="d-line-obs" cx="248.4" cy="157.7" r="3.2"/>
+<circle class="d-line-obs" cx="269.8" cy="150.7" r="3.2"/>
+<circle class="d-line-obs" cx="291.1" cy="142.4" r="3.2"/>
+<circle class="d-line-obs" cx="312.5" cy="133.5" r="3.2"/>
+<circle class="d-line-obs" cx="333.9" cy="123.2" r="3.2"/>
+<circle class="d-line-obs" cx="355.2" cy="115.2" r="3.2"/>
+<circle class="d-line-obs" cx="376.6" cy="107.5" r="3.2"/>
+<circle class="d-line-obs" cx="398.0" cy="105.5" r="3.2"/>
+<circle class="d-line-obs" cx="419.4" cy="96.9" r="3.2"/>
+<circle class="d-line-obs" cx="440.8" cy="87.9" r="3.2"/>
+<circle class="d-line-obs" cx="462.1" cy="84.7" r="3.2"/>
+<circle class="d-line-obs" cx="483.5" cy="79.5" r="3.2"/>
+<circle class="d-line-obs" cx="504.9" cy="76.1" r="3.2"/>
+<circle class="d-line-obs" cx="526.2" cy="75.1" r="3.2"/>
+<circle class="d-line-obs" cx="547.6" cy="70.3" r="3.2"/>
+<circle class="d-line-obs" cx="569.0" cy="65.2" r="3.2"/>
+<circle class="d-line-obs" cx="590.4" cy="60.8" r="3.2"/>
+<circle class="d-line-obs" cx="611.8" cy="56.7" r="3.2"/>
+<circle class="d-line-obs" cx="633.1" cy="56.1" r="3.2"/>
+<circle class="d-line-obs" cx="654.5" cy="50.1" r="3.2"/>
+<circle class="d-line-obs" cx="675.9" cy="42.8" r="3.2"/>
+<circle class="d-line-obs" cx="697.2" cy="37.9" r="3.2"/>
+<circle class="d-line-obs" cx="718.6" cy="33.2" r="3.2"/>
+<circle class="d-line-obs" cx="740.0" cy="27.9" r="3.2"/>
+<text class="d-muted" x="56" y="16" font-size="11">log GDP, current tenge (nominal)</text>
+<circle class="d-line-obs" cx="490" cy="296" r="3.2"/><text x="500" y="300" font-size="12">Observed (annual)</text>
+<line class="d-line-fit" x1="484" x2="496" y1="318" y2="318"/><text x="500" y="322" font-size="12">Fitted path, quadratic forcing (in-sample)</text>
+</svg>
+<!-- /@gdp-fit -->
+            </div>
+            <figcaption><strong>Figure 1. In-sample fit, not a forecast test.</strong> Observed log GDP (dots) and the fitted path of the preferred quadratic model (line), 1993–2025. Redrawn for this site from the paper's replication output; R² = 0.9969 and RMSE = 0.1075 are measured on these same years.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="frame">
+<!-- @gdp-resid -->
+<svg class="diagram" viewBox="0 0 760 200" role="img" aria-labelledby="res-t res-d">
+<title id="res-t">Residuals of the preferred model, 1993–2025</title>
+<desc id="res-d">Residuals in log points, between about minus 0.17 and plus 0.19. They run in multi-year positive and negative stretches, which is the short-run autocorrelation the paper reports.</desc>
+<line class="d-grid" x1="56" x2="740" y1="149.2" y2="149.2"/>
+<text class="d-muted" x="46" y="153.2" font-size="11" text-anchor="end">-0.2</text>
+<line class="d-edge" x1="56" x2="740" y1="90.0" y2="90.0"/>
+<text class="d-muted" x="46" y="94.0" font-size="11" text-anchor="end">+0.0</text>
+<line class="d-grid" x1="56" x2="740" y1="30.8" y2="30.8"/>
+<text class="d-muted" x="46" y="34.8" font-size="11" text-anchor="end">+0.2</text>
+<rect class="d-bar-accent" x="49.6" y="88.2" width="12.9" height="1.8"/>
+<rect class="d-bar-muted" x="70.9" y="90.0" width="12.9" height="20.3"/>
+<rect class="d-bar-accent" x="92.3" y="42.5" width="12.9" height="47.5"/>
+<rect class="d-bar-accent" x="113.7" y="33.0" width="12.9" height="57.0"/>
+<rect class="d-bar-accent" x="135.1" y="55.4" width="12.9" height="34.6"/>
+<rect class="d-bar-muted" x="156.4" y="90.0" width="12.9" height="22.5"/>
+<rect class="d-bar-muted" x="177.8" y="90.0" width="12.9" height="43.5"/>
+<rect class="d-bar-muted" x="199.2" y="90.0" width="12.9" height="32.7"/>
+<rect class="d-bar-muted" x="220.6" y="90.0" width="12.9" height="29.6"/>
+<rect class="d-bar-muted" x="241.9" y="90.0" width="12.9" height="46.8"/>
+<rect class="d-bar-muted" x="263.3" y="90.0" width="12.9" height="47.8"/>
+<rect class="d-bar-muted" x="284.7" y="90.0" width="12.9" height="35.2"/>
+<rect class="d-bar-muted" x="306.1" y="90.0" width="12.9" height="16.6"/>
+<rect class="d-bar-accent" x="327.4" y="74.7" width="12.9" height="15.3"/>
+<rect class="d-bar-accent" x="348.8" y="61.4" width="12.9" height="28.6"/>
+<rect class="d-bar-accent" x="370.2" y="48.7" width="12.9" height="41.3"/>
+<rect class="d-bar-accent" x="391.6" y="83.4" width="12.9" height="6.6"/>
+<rect class="d-bar-accent" x="412.9" y="60.1" width="12.9" height="29.9"/>
+<rect class="d-bar-accent" x="434.3" y="32.7" width="12.9" height="57.3"/>
+<rect class="d-bar-accent" x="455.7" y="52.6" width="12.9" height="37.4"/>
+<rect class="d-bar-accent" x="477.1" y="54.7" width="12.9" height="35.3"/>
+<rect class="d-bar-accent" x="498.4" y="70.8" width="12.9" height="19.2"/>
+<rect class="d-bar-muted" x="519.8" y="90.0" width="12.9" height="15.3"/>
+<rect class="d-bar-muted" x="541.2" y="90.0" width="12.9" height="16.3"/>
+<rect class="d-bar-muted" x="562.6" y="90.0" width="12.9" height="13.6"/>
+<rect class="d-bar-muted" x="583.9" y="90.0" width="12.9" height="14.9"/>
+<rect class="d-bar-muted" x="605.3" y="90.0" width="12.9" height="17.9"/>
+<rect class="d-bar-muted" x="626.7" y="90.0" width="12.9" height="49.6"/>
+<rect class="d-bar-muted" x="648.1" y="90.0" width="12.9" height="33.6"/>
+<rect class="d-bar-muted" x="669.4" y="90.0" width="12.9" height="4.5"/>
+<rect class="d-bar-accent" x="690.8" y="85.1" width="12.9" height="4.9"/>
+<rect class="d-bar-accent" x="712.2" y="76.1" width="12.9" height="13.9"/>
+<rect class="d-bar-accent" x="733.6" y="59.7" width="12.9" height="30.3"/>
+<text class="d-muted" x="98.8" y="188" font-size="11" text-anchor="middle">1995</text>
+<text class="d-muted" x="312.5" y="188" font-size="11" text-anchor="middle">2005</text>
+<text class="d-muted" x="526.2" y="188" font-size="11" text-anchor="middle">2015</text>
+<text class="d-muted" x="740.0" y="188" font-size="11" text-anchor="middle">2025</text>
+<text class="d-muted" x="56" y="12" font-size="11">residual, log points</text>
+</svg>
+<!-- /@gdp-resid -->
+            </div>
+            <figcaption><strong>Figure 2. Residuals of the preferred model.</strong> Errors run in multi-year stretches of the same sign. The paper's residual autocorrelation function confirms short-run dependence at the first lags: the model captures the trend but not the short-run dynamics.</figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="robustness" aria-labelledby="r-h">
+          <span class="eyebrow">Robustness check</span>
+          <h2 id="r-h">Letting the adjustment speed vary over time</h2>
+          <div class="prose">
+            <p>Kazakhstan's economy went through transition, commodity-driven growth, crises and a post-pandemic recovery, so a constant <i>a</i> is restrictive. The paper re-estimates the quadratic model with <i>a</i>(<i>t</i>) = exp(γ₀ + γ₁<i>z<sub>t</sub></i>), which keeps <i>a</i>(<i>t</i>) positive. The estimates are γ̂₀ = 0.4196 and γ̂₁ = −0.0850, which suggests adjustment slowed gradually over the sample.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Table 3 of the paper: constant versus time-varying adjustment (in-sample)</caption>
+              <thead><tr><th scope="col">Quadratic model</th><th scope="col" class="num">RMSE</th><th scope="col" class="num">R²</th><th scope="col" class="num">AIC</th><th scope="col" class="num">BIC</th></tr></thead>
+              <tbody>
+                <tr class="is-preferred"><th scope="row">Constant <i>a</i> (preferred)</th><td class="num">0.1075</td><td class="num">0.9969</td><td class="num">−43.5351</td><td class="num">−36.0526</td></tr>
+                <tr><th scope="row">Time-varying <i>a</i>(<i>t</i>)</th><td class="num">0.1064</td><td class="num">0.9969</td><td class="num">−42.2329</td><td class="num">−33.2538</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <p>The RMSE improves only slightly, and both information criteria get worse once the extra parameter is penalised. The simpler constant-<i>a</i> model stays the baseline, and the time-varying version is kept as a robustness check.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="findings" aria-labelledby="fi-h">
+          <span class="eyebrow">Findings</span>
+          <h2 id="fi-h">What the paper concludes</h2>
+          <ul class="check-list prose">
+            <li>The model is well posed and has a closed-form solution, which ties the continuous-time theory directly to discrete annual data.</li>
+            <li>The flexibility of the forcing term matters: R² rises from 0.9530 (constant) to 0.9969 (quadratic), and RMSE falls from 0.4159 to 0.1075.</li>
+            <li>The quadratic model gives the best balance of fit, parsimony and interpretability, with a positive, stabilising adjustment coefficient.</li>
+            <li>Extending the fitted path to 2026–2030 produces a model-based extrapolation of the same (nominal) series. It starts slightly below the observed 2025 level, because the fitted path is not forced through the last observation, and then rises through 2030. The paper presents these values as conditional scenarios, not forecasts.</li>
+          </ul>
+        </section>
+
+        <section class="cs-section" id="limits" aria-labelledby="l-h">
+          <span class="eyebrow">Limitations</span>
+          <h2 id="l-h">What the results cannot show</h2>
+          <ul class="limit-list prose">
+            <li><strong>Added after publication:</strong> the series is nominal, not real (see the data-series check), so the fitted trend mixes real growth with inflation. The authors did not state this limitation, because the paper describes the series as real.</li>
+            <li>Reduced-form and descriptive. The model identifies no causal drivers such as investment, oil prices or exchange rates.</li>
+            <li>A smooth polynomial forcing term does not model structural breaks, policy changes or external shocks.</li>
+            <li>A constant <i>a</i> is an average and may hide differences between regimes.</li>
+            <li>Residual autocorrelation remains, so short-run dynamics are not fully captured.</li>
+            <li>No out-of-sample validation and no confidence intervals around the extrapolated path. The proposed extensions are stochastic error terms, richer time-varying parameters, ARIMA or state-space benchmarks, and interval estimates.</li>
+          </ul>
+          <div class="actions" style="margin-top:28px">
+            <a class="btn btn-primary" href="https://nur.nu.edu.kz/server/api/core/bitstreams/7ca3ff2d-043c-452d-b8fc-30ed8cbc0488/content" rel="noopener">Read the full paper (PDF)</a>
+          </div>
+        </section>
+
+        <a class="next-link" href="../credentials.html"><span>Next</span><strong>Credentials →</strong></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Yernur Galym. Independent projects shown here are personal work. They are not affiliated with, endorsed by or derived from the confidential materials of any employer or consulting firm.</p>
+      <p>Demonstrations use synthetic data. No analytics, cookies or third-party scripts.</p>
+    </div>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../research/kazakhstan-gdp.html">Research</a></li>
+      <li><a href="../credentials.html">Credentials</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="https://www.linkedin.com/in/yernoontis/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- /@footer -->
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
