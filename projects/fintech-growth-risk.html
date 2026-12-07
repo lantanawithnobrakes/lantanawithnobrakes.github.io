@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fintech Growth &amp; Risk Intelligence — Yernur Galym</title>
+  <meta name="description" content="An independent synthetic case study combining growth analytics, fraud-risk modelling, commercial strategy and technical product ownership, on a fictional digital bank.">
+  <meta name="author" content="Yernur Galym">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fintech Growth &amp; Risk Intelligence — case study">
+  <meta property="og:description" content="An independent synthetic case study combining growth analytics, fraud-risk modelling, commercial strategy and technical product ownership.">
+  <meta property="og:image" content="https://lantanawithnobrakes.github.io/assets/img/og-image.png">
+  <meta property="og:url" content="https://lantanawithnobrakes.github.io/projects/fintech-growth-risk.html">
+  <link rel="canonical" href="https://lantanawithnobrakes.github.io/projects/fintech-growth-risk.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-page="projects">
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Yernur Galym, home">
+      <span class="brand-name">Yernur Galym</span>
+      <span class="brand-role">Strategy · Product · Applied AI</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="../work.html">Selected work</a></li>
+        <li><a href="../research/kazakhstan-gdp.html">Research</a></li>
+        <li><a href="../credentials.html">Credentials</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main">
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Flagship project · Independent synthetic case study</span>
+      <h1>Fintech Growth &amp; Risk Intelligence</h1>
+      <p class="lede">An independent synthetic case study combining growth analytics, fraud-risk modelling, commercial strategy and technical product ownership. The subject is Vantora, a fictional app-only bank in nine fictional markets. Its activation KPI is rising while fraud losses grow with acquisition. I built the data, the analysis, the product proposal and the board deck to answer one question: which activation and risk-control moves should it fund over the next two quarters?</p>
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Sole author: case design, synthetic data, analysis, product requirements and the deck</dd></div>
+        <div><dt>Built with</dt><dd>Python, SQL (SQLite), scikit-learn; my own slide-design system and an original slide theme made for this case; AI-assisted coding (Claude) under my direction and review</dd></div>
+        <div><dt>Current state</dt><dd><span class="status status-plan">Simulated</span> Case v1.0 · Dec 2026 · nothing deployed</dd></div>
+        <div><dt>Data</dt><dd>Fully synthetic: about 25,000 registrations and 1.66 million transactions over twelve months, fixed seed</dd></div>
+      </dl>
+      <dl class="brief" aria-label="Case study in 30 seconds">
+        <div><dt>Problem I saw</dt><dd>A growth KPI that counts almost every fraudulent account as an activated customer, and fraud controls that act after the money has gone. <a href="#problem">More</a></dd></div>
+        <div><dt>What I built</dt><dd>A reproducible pipeline from generator to evidence ledger, a decision model for seven control strategies, a PRD with an eight-item MVP, and a 15-slide editable deck. <a href="#architecture">Architecture</a></dd></div>
+        <div><dt>Decisions I made</dt><dd>Re-base growth on risk-adjusted activation, screen strategies on customer friction before ranking on value, act at the money-movement event, and launch in shadow mode. <a href="#decisions">Decisions</a></dd></div>
+        <div><dt>How I validated it</dt><dd>Development cohorts vs a later out-of-time period, labels used only once they would have been known, a joint scenario so that overlapping benefits are counted once, 27 reconciliation checks and one-way sensitivity on every major assumption. <a href="#validation">Evidence</a></dd></div>
+        <div><dt>What is still open</dt><dd>Synthetic data cannot prove real behaviour; the launch threshold was set after seeing the out-of-time result, so the pilot must re-validate it. <a href="#limits">Limits</a></dd></div>
+        <div><dt>Why it matters for a product role</dt><dd>It joins metric design, risk analytics, unit economics and delivery planning into one decision, with every number traceable.</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap section" style="padding-top:48px">
+    <div class="callout"><p><strong>Read this first.</strong> This is a self-initiated portfolio project.</p><ul><li>Vantora Bank is fictional, and so are its markets.</li><li>All customer and transaction data are synthetic, generated from scratch by a seeded generator.</li><li>Financial impacts are simulated or estimated on that synthetic data.</li><li>The recommended controls have not been deployed anywhere.</li><li>The launch setting needs independent validation in a pilot before any customer is affected.</li><li>The project is not affiliated with, commissioned by or endorsed by any bank, fintech, other financial institution or consultancy.</li></ul></div>
+
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#answer">Recommendation</a></li>
+          <li><a href="#data">Data &amp; method</a></li>
+          <li><a href="#slides">Selected slides</a></li>
+          <li><a href="#architecture">Product architecture</a></li>
+          <li><a href="#decisions">Product decisions</a></li>
+          <li><a href="#validation">Validation</a></li>
+          <li><a href="#ai">How I used AI</a></li>
+          <li><a href="#limits">Limitations</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <section class="cs-section" id="problem" aria-labelledby="problem-h">
+          <span class="eyebrow">The problem</span>
+          <h2 id="problem-h">Growth looked healthy because the KPI counted the wrong customers</h2>
+          <div class="prose">
+            <p>Leadership faced three linked problems: reported activation was rising without a clear link to customer value; fraud losses and review costs grew with acquisition; and identity verification passed most fraudulent accounts. The decision was which combination of activation and risk-control investments to fund, within limits on customer friction and analyst capacity.</p>
+            <p>Reported activation (any transaction within thirty days of verification) stood at <strong>91.0%</strong>. On a stricter definition, over all registrations and requiring funding, meaningful and repeat use and no confirmed fraud, it was <strong>50.5%</strong>. The reported KPI counted <strong>99.5%</strong> of confirmed fraud accounts as activated. The stricter metric is the one that predicts who stays: 87.4% of risk-adjusted customers were active in their third month, against 18.1% of those counted only by the old KPI.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="answer" aria-labelledby="answer-h">
+          <span class="eyebrow">Recommendation</span>
+          <h2 id="answer-h">Three moves over two quarters, conditional on a shadow pilot</h2>
+          <ol class="prose">
+            <li><strong>Re-base growth on risk-adjusted activation.</strong> Restating the base alone removes 17.6 points; single-episode use removes 13.0.</li>
+            <li><strong>Fix the acquisition economics.</strong> Only organic and app-search customers repay their all-in cost (acquisition, reward, verification and fraud loss) within a year. Paying referral rewards after repeat use and exiting the weakest affiliate volume is worth about <strong>EUR 54k a year</strong> (estimated).</li>
+            <li><strong>Launch a layered fraud control</strong>: a light onboarding step-up plus holds on money-movement events, gated by the onboarding score. On its own it nets a simulated <strong>EUR 47.0k a year</strong> after reviews, step-up checks, lost contribution and running cost, at 33.4 genuine customers affected per thousand (limit 40) and 19.9 reviews a week against a capacity of 300. Once the two levers are in place it nets <strong>EUR 35.1k</strong>, at 31.4 per thousand and 18.2 reviews a week.</li>
+          </ol>
+          <p class="prose"><strong>Counted once, the three moves net about EUR 89.3k a year</strong> (simulated and estimated). The benefits overlap: exiting the weakest affiliate volume removes accounts whose fraud loss the control would otherwise prevent. So I did not add the standalone values (EUR 101.2k in total). I re-ran the control on the synthetic accounts that remain after both levers and reconciled the two figures in a bridge: EUR 13.4k of avoided loss disappears with the removed accounts, and EUR 1.5k of review and step-up cost is no longer incurred, a net EUR 11.9k that would otherwise be counted twice. With the levers in place, the control repays the EUR 60k MVP build in 20.5 months (15.3 on its own) and stops paying if fraud loss falls below 0.49 times today's level (0.42 on its own).</p>
+          <div class="callout info"><p><strong>Why not the strategy with the highest value?</strong> The combination selected on development data nets EUR 49.9k but affects 42.6 genuine customers per thousand out of time, above the friction limit. The launch setting gives up some value to stay within it. Because that setting was chosen after seeing the out-of-time result, it is re-validated in shadow mode before any customer is affected.</p></div>
+        </section>
+
+        <section class="cs-section" id="data" aria-labelledby="data-h">
+          <span class="eyebrow">Data &amp; method</span>
+          <h2 id="data-h">Synthetic data, point-in-time features and an expected-value model</h2>
+          <div class="callout info"><p><strong>Data.</strong> Generated from scratch by a seeded Python generator (users, identity-verification events, transactions, fraud cases with delayed labels, and labelled synthetic economic assumptions). Behaviours overlap and signals are imperfect by design. No real customer, employer, client or assessment data was used or transformed.</p></div>
+          <div class="table-wrap">
+            <table>
+              <caption>Four workstreams, each answering one management question</caption>
+              <thead><tr><th scope="col">Workstream</th><th scope="col">Question</th><th scope="col">Method</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A · Activation economics</th><td>How far does the KPI overstate sustainable activation, and which channels recover their cost?</td><td>Cohort funnel with one denominator, reconciliation bridge, all-in cost per risk-adjusted customer against first-year contribution</td></tr>
+                <tr><th scope="row">B · Risk concentration</th><td>Where does fraud loss sit?</td><td>Count, prevalence and loss per registration by market and channel, with bootstrap and Wilson intervals</td></tr>
+                <tr><th scope="row">C · Behavioural signals</th><td>Which signals hold up, and when can they act?</td><td>Nine pre-registered hypotheses; development vs out-of-time cohorts; features built only from data available at each decision point</td></tr>
+                <tr><th scope="row">D · Trade-offs</th><td>Which strategy maximises net benefit within friction and capacity?</td><td>Expected-value model for the status quo and seven strategies; avoided loss counts only loss still ahead when the control acts; a joint scenario that re-runs the control after the acquisition levers, reconciled to the standalone values; sensitivity and break-evens</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="cs-section" id="slides" aria-labelledby="sl-h">
+          <span class="eyebrow">Selected slides</span>
+          <h2 id="sl-h">Seven of the fifteen slides</h2>
+          <div class="prose"><p>The deck is a native, editable PowerPoint. Its content was checked with my own slide-design system and rendered in an original theme I made for this case, using the open-licence Lato and Montserrat fonts. Every figure on it is bound to a row of the evidence ledger rather than typed by hand, and each slide labels its evidence as measured, estimated, simulated or proposed. Select a slide to view it full screen and zoom in. The PDF has all fifteen slides; the editable file stays private.</p></div>
+          <div class="actions" style="margin:0 0 28px">
+            <a class="btn" href="../assets/work/fintech/Fintech_Growth_Risk_Intelligence.pdf">Download the full deck (PDF, 15 slides, 0.4 MB)</a>
+          </div>
+          <ul class="gallery" aria-label="Fintech Growth &amp; Risk Intelligence slides">
+            <li>
+              <figure class="g-item">
+                <a class="g-media" href="../assets/work/fintech/fg-04-activation-kpi-bridge-2400.webp" aria-label="Enlarge slide 1: Activation KPI decomposition">
+                  <img src="../assets/work/fintech/fg-04-activation-kpi-bridge-1200.webp" srcset="../assets/work/fintech/fg-04-activation-kpi-bridge-1200.webp 1200w, ../assets/work/fintech/fg-04-activation-kpi-bridge-2400.webp 2400w" sizes="(min-width: 1120px) 520px, (min-width: 721px) 46vw, 92vw" width="1200" height="676" loading="lazy" decoding="async" alt="Slide 4, activation KPI decomposition: a waterfall from reported activation of 91.0% to risk-adjusted activation of 50.5%. The largest steps are restating the base to all registrations (17.6 points) and single-episode use (13.0 points). Beside it, 87.4% of risk-adjusted customers are active in their third month against 18.1% of those counted only by the reported KPI, and 99.5% of confirmed fraud accounts count as activated under the old KPI.">
+                  <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enlarge</span>
+                </a>
+                <figcaption><span class="g-n">01</span><strong>Slide 4 · Activation KPI decomposition.</strong> Each step of the gap between the two definitions, in funnel order, labelled in percentage points (pp).</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="g-item">
+                <a class="g-media" href="../assets/work/fintech/fg-05-channel-economics-2400.webp" aria-label="Enlarge slide 2: Acquisition channel economics">
+                  <img src="../assets/work/fintech/fg-05-channel-economics-1200.webp" srcset="../assets/work/fintech/fg-05-channel-economics-1200.webp 1200w, ../assets/work/fintech/fg-05-channel-economics-2400.webp 2400w" sizes="(min-width: 1120px) 520px, (min-width: 721px) 46vw, 92vw" width="1200" height="676" loading="lazy" decoding="async" alt="Slide 5, acquisition channel economics: all-in cost per risk-adjusted customer by channel (organic EUR 25, app search 49, referral 61, paid social 83, affiliate 134) against first-year contribution of EUR 56.57. Two levers: pay referral rewards after repeat use (EUR 16.1k a year) and exit the lowest-quality affiliate volume (EUR 38.1k a year), both estimated.">
+                  <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enlarge</span>
+                </a>
+                <figcaption><span class="g-n">02</span><strong>Slide 5 · Acquisition channel economics.</strong> Three of five channels cost more than a customer contributes in its first year. This compares cost with first-year contribution only; it is not a lifetime-value or payback calculation.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="g-item">
+                <a class="g-media" href="../assets/work/fintech/fg-07-signal-stability-2400.webp" aria-label="Enlarge slide 3: Behavioural signal stability">
+                  <img src="../assets/work/fintech/fg-07-signal-stability-1200.webp" srcset="../assets/work/fintech/fg-07-signal-stability-1200.webp 1200w, ../assets/work/fintech/fg-07-signal-stability-2400.webp 2400w" sizes="(min-width: 1120px) 520px, (min-width: 721px) 46vw, 92vw" width="1200" height="676" loading="lazy" decoding="async" alt="Slide 7, behavioural signal stability: out-of-time recall as a share of development recall for nine pre-registered signals, against a pass mark of one half fixed in advance. Four are retained, four are supporting only, and location mismatch is rejected because its recall fell from 32.3% to 10.6%.">
+                  <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enlarge</span>
+                </a>
+                <figcaption><span class="g-n">03</span><strong>Slide 7 · Behavioural signal stability.</strong> Nine signals tested on a later period than the one they were designed on; one collapses once fraudsters change behaviour.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="g-item">
+                <a class="g-media" href="../assets/work/fintech/fg-09-strategy-selection-2400.webp" aria-label="Enlarge slide 4: Strategy selection under operational constraints">
+                  <img src="../assets/work/fintech/fg-09-strategy-selection-1200.webp" srcset="../assets/work/fintech/fg-09-strategy-selection-1200.webp 1200w, ../assets/work/fintech/fg-09-strategy-selection-2400.webp 2400w" sizes="(min-width: 1120px) 520px, (min-width: 721px) 46vw, 92vw" width="1200" height="676" loading="lazy" decoding="async" alt="Slide 9, strategy selection: first, genuine customers affected per thousand verified for seven strategies against a friction limit of 40; then, for the four within the limit, avoided fraud loss against all costs. The layered launch setting nets EUR 47.0k a year on its own and needs 19.9 reviews a week against a capacity of 300.">
+                  <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enlarge</span>
+                </a>
+                <figcaption><span class="g-n">04</span><strong>Slide 9 · Strategy selection under operational constraints.</strong> Friction is screened before value. The launch setting was adjusted after the out-of-time evaluation, so the pilot must re-validate it.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="g-item">
+                <a class="g-media" href="../assets/work/fintech/fg-10-impact-sensitivity-2400.webp" aria-label="Enlarge slide 5: Combined impact and sensitivity">
+                  <img src="../assets/work/fintech/fg-10-impact-sensitivity-1200.webp" srcset="../assets/work/fintech/fg-10-impact-sensitivity-1200.webp 1200w, ../assets/work/fintech/fg-10-impact-sensitivity-2400.webp 2400w" sizes="(min-width: 1120px) 520px, (min-width: 721px) 46vw, 92vw" width="1200" height="676" loading="lazy" decoding="async" alt="Slide 10, combined impact and sensitivity: a bridge from the standalone values (referral gating EUR 16.1k, affiliate exit 38.1k and the control 47.0k, summing to 101.2k) to a joint net benefit of EUR 89.3k a year, after removing 13.4k of fraud loss on accounts the levers take out and adding back 1.5k of costs no longer incurred. Beside it, the joint net benefit at the adverse end of each of the four largest uncertainties (lowest EUR 68.8k, if fraud loss falls); 11.9k that adding the standalone values would count twice; a control break-even at 0.49 times today's fraud loss; 20.5 months for the control to repay the MVP build.">
+                  <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enlarge</span>
+                </a>
+                <figcaption><span class="g-n">05</span><strong>Slide 10 · Combined impact and sensitivity.</strong> The control re-run on the accounts that remain after the two levers, so each effect is counted once; one-way sensitivity, joint adverse moves not modelled.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="g-item">
+                <a class="g-media" href="../assets/work/fintech/fg-12-architecture-2400.webp" aria-label="Enlarge slide 6: Proposed technical architecture">
+                  <img src="../assets/work/fintech/fg-12-architecture-1200.webp" srcset="../assets/work/fintech/fg-12-architecture-1200.webp 1200w, ../assets/work/fintech/fg-12-architecture-2400.webp 2400w" sizes="(min-width: 1120px) 520px, (min-width: 721px) 46vw, 92vw" width="1200" height="676" loading="lazy" decoding="async" alt="Slide 12, proposed architecture: one risk decision service called at identity verification and at money-movement events, returning a step-up, a hold and review case, or no action, with a decision log, outcome labels and a kill switch; about 18.2 reviews a week at launch with the levers in place.">
+                  <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enlarge</span>
+                </a>
+                <figcaption><span class="g-n">06</span><strong>Slide 12 · Proposed technical architecture.</strong> A proposal, not a built system: one decision service at the two moments that can still prevent loss.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="g-item">
+                <a class="g-media" href="../assets/work/fintech/fg-14-roadmap-2400.webp" aria-label="Enlarge slide 7: Implementation roadmap">
+                  <img src="../assets/work/fintech/fg-14-roadmap-1200.webp" srcset="../assets/work/fintech/fg-14-roadmap-1200.webp 1200w, ../assets/work/fintech/fg-14-roadmap-2400.webp 2400w" sizes="(min-width: 1120px) 520px, (min-width: 721px) 46vw, 92vw" width="1200" height="676" loading="lazy" decoding="async" alt="Slide 14, implementation roadmap over two quarters: build and replay, shadow mode, a limited live phase on a tenth of new accounts, then scale-up, with replay, shadow and scale gates on friction, capacity, precision and fairness, and a kill switch that rolls back to shadow mode.">
+                  <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enlarge</span>
+                </a>
+                <figcaption><span class="g-n">07</span><strong>Slide 14 · Implementation roadmap.</strong> Shadow mode first; each phase opens only when its gate is passed.</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cs-section" id="architecture" aria-labelledby="arch-h">
+          <span class="eyebrow">Product architecture</span>
+          <h2 id="arch-h">One decision service, called at the two moments that can still prevent loss</h2>
+          <figure class="frame">
+            <svg class="diagram" viewBox="0 0 640 260" role="img" aria-labelledby="arch-t arch-d">
+              <title id="arch-t">Risk decision service architecture</title>
+              <desc id="arch-d">Two events, identity verification passed and an inbound payment or top-up burst, call one risk decision service. It returns a step-up check, a hold with a human review case, or no action. A decision log, outcome labels and a kill switch support it.</desc>
+              <text class="d-muted d-label" x="20" y="24" font-size="11">Events</text>
+              <text class="d-muted d-label" x="240" y="24" font-size="11">Decision</text>
+              <text class="d-muted d-label" x="470" y="24" font-size="11">Actions</text>
+              <rect class="d-node" x="20" y="44" width="180" height="46" rx="6"/><text x="110" y="72" text-anchor="middle" font-size="11">Identity verification passed</text>
+              <rect class="d-node" x="20" y="110" width="180" height="46" rx="6"/><text x="110" y="138" text-anchor="middle" font-size="11">Inbound burst or top-ups</text>
+              <rect class="d-node-ink" x="240" y="62" width="180" height="76" rx="6"/>
+              <text class="d-on-ink" x="330" y="94" text-anchor="middle" font-size="12">Risk decision service</text>
+              <text class="d-on-ink" x="330" y="114" text-anchor="middle" font-size="10">score · triggers · hold gate</text>
+              <path class="d-edge" d="M200 67h40M200 133h40M420 100h30"/>
+              <rect class="d-node" x="470" y="40" width="150" height="38" rx="6"/><text x="545" y="64" text-anchor="middle" font-size="11">Step-up check</text>
+              <rect class="d-node-strong" x="470" y="86" width="150" height="38" rx="6"/><text class="d-accent" x="545" y="110" text-anchor="middle" font-size="11">Hold + review case</text>
+              <rect class="d-node" x="470" y="132" width="150" height="38" rx="6"/><text x="545" y="156" text-anchor="middle" font-size="11">No action</text>
+              <path class="d-edge" d="M450 59v92M450 59h20M450 105h20M450 151h20"/>
+              <rect class="d-node" x="20" y="200" width="600" height="40" rx="6"/>
+              <text x="320" y="225" text-anchor="middle" font-size="11">Decision log and monitoring · outcome labels with their delay · kill switch and thresholds</text>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="decisions" aria-labelledby="dec-h">
+          <span class="eyebrow">Product decisions</span>
+          <h2 id="dec-h">What I chose, and what I left out</h2>
+          <div class="prose">
+            <ul>
+              <li><strong>Act at the money-movement event, not at an early-life review.</strong> A day-14 score ranks fraud better (AUC 0.849 against 0.810 out of time), but 43.9% of the loss has already accrued by then. The inbound-burst trigger catches 54.4% of mule accounts with 49.5% of their loss still ahead.</li>
+              <li><strong>Screen on friction before ranking on value.</strong> A strategy that harms too many genuine customers is not an option, however much loss it avoids.</li>
+              <li><strong>Reject an unstable signal.</strong> Location mismatch looked strong in development (recall 32.3%) and collapsed out of time (10.6%) once fraudsters changed how they connected.</li>
+              <li><strong>Prioritise the backlog on value, risk reduction, confidence and ease,</strong> with confidence explicit because some items rest on out-of-time evidence and others on assumptions. Eight items make the MVP; account-takeover and card-fraud controls are a separate roadmap.</li>
+              <li><strong>Shadow mode before any customer action,</strong> with rollback triggers on friction, precision and review load, and human review for every hold.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-section" id="validation" aria-labelledby="val-h">
+          <span class="eyebrow">Validation</span>
+          <h2 id="val-h">How the numbers were checked</h2>
+          <ol class="records" aria-label="Verification records">
+            <li>
+              <div class="r-head"><span class="r-date">Dec 2026</span><span class="r-ver">Pipeline v1.0</span></div>
+              <dl><dt>Scope</dt><dd>Generator, SQL tables, workstreams A to D and the evidence ledger, run end to end by one command</dd><dt>Result</dt><dd>Byte-reproducible data (hashes checked against a manifest); 27 of 27 reconciliation checks pass, for example that the bridge steps sum to the KPI gap; the final run reproduced every output file byte for byte</dd><dt>Limits</dt><dd class="r-limit">Reproducibility of synthetic data, not evidence about real customers</dd></dl>
+            </li>
+            <li>
+              <div class="r-head"><span class="r-date">Dec 2026</span><span class="r-ver">Signals and model</span></div>
+              <dl><dt>Scope</dt><dd>Development cohorts (Oct 2025 to Mar 2026) against out-of-time cohorts (Apr to Jun 2026); labels used only if known by the cut-off date</dd><dt>Result</dt><dd>Four of nine pre-registered signals retained; strategy values reported on out-of-time cohorts</dd><dt>Limits</dt><dd class="r-limit">Small out-of-time fraud count; the launch setting was chosen after seeing the out-of-time result</dd></dl>
+            </li>
+            <li>
+              <div class="r-head"><span class="r-date">Dec 2026</span><span class="r-ver">Joint scenario</span></div>
+              <dl><dt>Scope</dt><dd>The fraud control re-run on the out-of-time accounts that remain after the two acquisition levers, reconciled to the standalone values in a benefit bridge</dd><dt>Result</dt><dd>EUR 89.3k a year counted once, against 101.2k if the standalone values were added; the bridge reconciles to the cent; 10 automated tests, one of which fails if overlapping benefits are added; 500 seeded draws of the removed accounts give EUR 76k to 100k (5th to 95th percentile)</dd><dt>Limits</dt><dd class="r-limit">Same labelled assumptions as the standalone model. With the levers in place, the setting selected on development data would earn EUR 2.4k more but breaches the friction limit in half of the draws</dd></dl>
+            </li>
+            <li>
+              <div class="r-head"><span class="r-date">Dec 2026</span><span class="r-ver">Deck</span></div>
+              <dl><dt>Scope</dt><dd>15-slide editable PowerPoint and PDF in an original case theme, rendered with LibreOffice on macOS</dd><dt>Result</dt><dd>Analytical and delivery checks pass; all 141 printed numbers reconcile to the evidence ledger; slide-by-slide visual review; theme and font licences reviewed</dd><dt>Limits</dt><dd class="r-limit">Not tested in Microsoft PowerPoint or on Windows</dd></dl>
+            </li>
+          </ol>
+        </section>
+
+        <section class="cs-section" id="ai" aria-labelledby="ai-h">
+          <span class="eyebrow">How I used AI</span>
+          <h2 id="ai-h">AI-assisted, human-directed</h2>
+          <div class="prose">
+            <p>I used Claude as a coding and drafting assistant: to write and debug the generator and analysis code, draft documents and drive my slide-design system. I set the question, the issue tree, the hypotheses and their pass marks before testing, chose every definition and threshold, and reviewed each result and slide. Where the assistant's output was wrong (a mislabelled flag, a broken reconciliation, an inconsistent unit, a combined benefit that added two overlapping effects) the checks caught it and I corrected it; those fixes are recorded in the repository.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="limits" aria-labelledby="lim-h">
+          <span class="eyebrow">Current limitations</span>
+          <h2 id="lim-h">What this case cannot show</h2>
+          <ul class="limit-list prose">
+            <li>The data are synthetic. The findings show the method, not how real customers or fraudsters behave.</li>
+            <li>All benefits are simulated estimates from a model with labelled assumptions; sensitivity is one-way, and joint adverse moves were not modelled.</li>
+                        <li>Account-takeover and card-not-present fraud, fairness testing across customer groups and regulatory obligations are out of scope.</li>
+            <li>The acquisition levers and the fraud control overlap. The combined EUR 89.3k comes from a joint scenario on the same synthetic accounts rather than from adding standalone values, and it inherits every assumption of the model.</li>
+            <li>The launch setting was adjusted after the out-of-time evaluation. Friction, precision and review load must be re-validated in shadow mode, against gates fixed before the pilot starts.</li>
+            <li>Slide 5 compares all-in acquisition cost with first-year contribution only; it is not a lifetime-value or payback calculation.</li>
+            <li>The deck was rendered with LibreOffice on macOS; it has not been checked in Microsoft PowerPoint or on Windows.</li>
+          </ul>
+        </section>
+
+        <a class="next-link" href="../research/kazakhstan-gdp.html"><span>Next project</span><strong>Modelling Kazakhstan's GDP →</strong></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Yernur Galym. Independent projects shown here are personal work. They are not affiliated with, endorsed by or derived from the confidential materials of any employer or consulting firm.</p>
+      <p>Demonstrations use synthetic data. No analytics, cookies or third-party scripts.</p>
+    </div>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../work.html">Selected work</a></li>
+      <li><a href="../research/kazakhstan-gdp.html">Research</a></li>
+      <li><a href="../credentials.html">Credentials</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="https://www.linkedin.com/in/yernoontis/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- /@footer -->
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
