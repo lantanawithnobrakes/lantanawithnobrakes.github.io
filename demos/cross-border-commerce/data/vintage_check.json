@@ -1,0 +1,104 @@
+{
+ "wave": 2021,
+ "markets_without_wave": [
+  "MEX",
+  "VNM"
+ ],
+ "by_home": {
+  "USA": {
+   "robust_published": [
+    "IND",
+    "CHN",
+    "SAU",
+    "POL",
+    "TUR",
+    "BRA",
+    "ARG",
+    "IDN"
+   ],
+   "robust_2021_wave": [
+    "CHN",
+    "SAU",
+    "IND",
+    "POL",
+    "ARG",
+    "BRA",
+    "TUR"
+   ],
+   "in_both": [
+    "ARG",
+    "BRA",
+    "CHN",
+    "IND",
+    "POL",
+    "SAU",
+    "TUR"
+   ],
+   "only_published": [
+    "IDN"
+   ],
+   "only_2021_wave": [],
+   "top_share_2021": {
+    "CHN": 0.962,
+    "SAU": 0.94,
+    "IND": 0.823,
+    "POL": 0.732,
+    "ARG": 0.668,
+    "BRA": 0.638,
+    "TUR": 0.604,
+    "IDN": 0.491,
+    "EGY": 0.325,
+    "KOR": 0.3,
+    "FRA": 0.263,
+    "DEU": 0.216
+   },
+   "spearman_default_score_vs_published": 0.99
+  },
+  "GBR": {
+   "robust_published": [
+    "IND",
+    "CHN",
+    "IDN",
+    "TUR",
+    "BRA",
+    "ARG"
+   ],
+   "robust_2021_wave": [
+    "CHN",
+    "IND",
+    "IDN",
+    "TUR",
+    "BRA",
+    "ARG",
+    "SAU"
+   ],
+   "in_both": [
+    "ARG",
+    "BRA",
+    "CHN",
+    "IDN",
+    "IND",
+    "TUR"
+   ],
+   "only_published": [],
+   "only_2021_wave": [
+    "SAU"
+   ],
+   "top_share_2021": {
+    "CHN": 0.992,
+    "IND": 0.838,
+    "IDN": 0.758,
+    "TUR": 0.744,
+    "BRA": 0.679,
+    "ARG": 0.609,
+    "SAU": 0.583,
+    "POL": 0.458,
+    "EGY": 0.416,
+    "FRA": 0.265,
+    "PAK": 0.244,
+    "PHL": 0.242
+   },
+   "spearman_default_score_vs_published": 0.995
+  }
+ }
+}

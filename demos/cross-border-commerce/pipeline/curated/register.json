@@ -1,0 +1,81 @@
+{
+ "_note": "Hand-curated investigation register for markets on the robust shortlist. Each fact carries its source and a verification status: 'primary' = read on the official page or document; 'secondary' = reported by secondary sources only, not confirmed on an official page in this build; 'not_researched' = no research done yet. Retrieved 8 December 2026. Not legal or tax advice.",
+ "markets": {
+  "SAU": {
+   "vat_rate": 0.15, "vat_status": "primary",
+   "facts": [
+    {"text": "VAT is chargeable at 15% on electronic services supplied in the Kingdom.", "status": "primary",
+     "source": "ZATCA, Guideline for the Digital Economy Sector under VAT Provisions, Issue 2 (May 2026), s. on electronic services",
+     "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Digital-Economy-Sector-under-VAT-Provisions.pdf"},
+    {"text": "Non-resident suppliers must register for VAT regardless of the value of their supplies in the Kingdom (no threshold).", "status": "primary",
+     "source": "ZATCA, same guideline, s. 3.4 Mandatory Registration: Non-Resident Supplier",
+     "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Digital-Economy-Sector-under-VAT-Provisions.pdf"}
+   ],
+   "verify": ["Cross-border card approval rates versus locally acquired payments for merchants already selling there", "Local payment methods required at checkout and whether they need a local acquiring entity", "Whether the US has no income-tax treaty with Saudi Arabia in force, as the OECD data imply"]
+  },
+  "IDN": {
+   "vat_rate": 0.11, "vat_status": "primary", "vat_note": "12% applied to a base of 11/12 of the amount paid, i.e. 11% of the price excluding VAT.",
+   "facts": [
+    {"text": "Foreign digital sellers appointed as PMSE VAT collectors charge 12% VAT on a base of 11/12 of the amount the user pays.", "status": "primary",
+     "source": "Directorate General of Taxes (DJP), Information on VAT collection on digital products",
+     "url": "https://www.pajak.go.id/en/about-tax/digital"},
+    {"text": "A separate collection mechanism (SPP-TDLN) for foreign sellers not appointed as collectors is announced to take effect on 25 September 2026.", "status": "secondary",
+     "source": "DJP notice on SPP-TDLN (page located, not reviewed in full)",
+     "url": "https://www.pajak.go.id/en/about-tax/spp-tdln"}
+   ],
+   "verify": ["Share of online buyers paying by bank transfer, e-wallet or cash on delivery (Findex: 77% of internet purchasers paid cash on delivery in 2024)", "How the SPP-TDLN mechanism changes the cost of selling without a collector appointment"]
+  },
+  "IND": {
+   "vat_rate": null, "vat_status": "secondary", "vat_note": "An 18% IGST rate on OIDAR services is widely reported but was not confirmed on an official page in this build.",
+   "facts": [
+    {"text": "A supplier outside India of online information and database access or retrieval (OIDAR) services to non-taxable online recipients is liable to pay integrated tax and takes a single registration under the Simplified Registration Scheme (Form GST REG-10).", "status": "primary",
+     "source": "CBIC, GST flyer on OIDAR services (2017)",
+     "url": "https://cbic-gst.gov.in/hindi/pdf/e-version-gst-fliers/OIDAR_online%20version_online%20version_20_July_2017.pdf"}
+   ],
+   "verify": ["Current IGST rate on OIDAR services after the 2025 GST rate rationalisation", "Card mandates for recurring payments and the share of UPI in online checkout"]
+  },
+  "ARG": {
+   "vat_rate": null, "vat_status": "secondary", "vat_note": "The rate is not stated on the ARCA page reviewed; 21% is widely reported.",
+   "facts": [
+    {"text": "VAT on digital services supplied from abroad to non-registered users is collected by local payment intermediaries acting as perception agents (RG 4240/18); without an intermediary the buyer pays it directly.", "status": "primary",
+     "source": "ARCA, Régimen de percepción – RG 4240/18",
+     "url": "https://www.arca.gob.ar/iva/servicios-digitales/reg-percepcion-4240.asp"}
+   ],
+   "verify": ["Current foreign-exchange rules and any surcharges on card purchases abroad", "Treaty position for the merchant's home country (the OECD data record none for a US seller)"]
+  },
+  "TUR": {
+   "vat_rate": null, "vat_status": "secondary",
+   "facts": [
+    {"text": "Non-resident providers of electronic services to individuals must declare VAT under a special registration ('Elektronik Hizmet Sunucularına Özel KDV Mükellefiyeti'), in force since 1 January 2018.", "status": "secondary",
+     "source": "Reported by Turkish tax publications citing the KDV Genel Uygulama Tebliği; GİB page not reachable during this build",
+     "url": "https://digitalservice.gib.gov.tr/"}
+   ],
+   "verify": ["Standard VAT rate and any digital services tax applicable to the merchant's category", "Instalment (taksit) expectations at checkout and local card-scheme acceptance"]
+  },
+  "POL": {
+   "vat_rate": null, "vat_status": "secondary",
+   "facts": [
+    {"text": "A non-EU seller of B2C services can register in one member state under the non-Union OSS scheme and declare supplies to consumers in every EU member state.", "status": "primary",
+     "source": "European Commission, VAT One Stop Shop",
+     "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"}
+   ],
+   "verify": ["Poland's standard VAT rate (look up in the Commission's TEDB)", "Share of checkout volume on BLIK and bank transfers versus cards", "Whether Poland is better treated as part of an EU-wide OSS launch than as a market on its own"]
+  },
+  "BRA": {
+   "vat_rate": null, "vat_status": "secondary",
+   "facts": [
+    {"text": "The consumption-tax reform (Complementary Law 214/2025) began its transition in 2026, with CBS and IBS test rates reported at 0.9% and 0.1%, offset against existing taxes.", "status": "secondary",
+     "source": "Receita Federal reform material lists LC 214/2025; test rates from press coverage",
+     "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo"}
+   ],
+   "verify": ["The full stack of taxes on imported services (withholding, CIDE, PIS/COFINS-Importação, ISS, IOF): the OECD withholding rate alone understates it", "Pix and instalment share of online checkout", "UK–Brazil treaty status (not recorded in the OECD data used here)"]
+  },
+  "CHN": {
+   "vat_rate": null, "vat_status": "not_researched",
+   "facts": [
+    {"text": "Not researched in this build. China ranks highly on public proxies, but licensing, data-localisation and cross-border payment rules that these indicators do not capture may decide feasibility.", "status": "not_researched", "source": "", "url": ""}
+   ],
+   "verify": ["Whether a foreign merchant can legally sell the product category directly to consumers, or only through a cross-border e-commerce platform", "Data-localisation and content-licensing requirements"]
+  }
+ }
+}

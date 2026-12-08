@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="cb-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-Border Commerce Intelligence — Yernur Galym</title>
+  <meta name="description" content="Which international markets to investigate first, and when merchant-of-record or modular cross-border infrastructure creates economic value for a merchant. Public data, adjustable weights, a merchant economics simulator.">
+  <meta name="author" content="Yernur Galym">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cross-Border Commerce Intelligence">
+  <meta property="og:description" content="A one-screen decision tool: where cross-border commerce infrastructure creates value, built on World Bank, OECD and Eurostat data.">
+  <meta property="og:image" content="https://lantanawithnobrakes.github.io/assets/work/cross-border/cb-dashboard-1440.png">
+  <meta property="og:url" content="https://lantanawithnobrakes.github.io/demos/cross-border-commerce/">
+  <link rel="canonical" href="https://lantanawithnobrakes.github.io/demos/cross-border-commerce/">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="cb">
+<a class="skip-link" href="#cb-main">Skip to dashboard</a>
+
+<header class="cb-bar">
+  <div class="cb-bar-l">
+    <a class="cb-back" href="../../projects/cross-border-commerce.html" aria-label="Back to the project page">←</a>
+    <div>
+      <h1 class="cb-title">Cross-border commerce intelligence</h1>
+      <p class="cb-sub mono">Decision: which markets to investigate first, and when infrastructure pays for the merchant · public data · v1.0 · Dec 2026</p>
+    </div>
+  </div>
+  <div class="cb-bar-r">
+    <div class="cb-seg" role="radiogroup" aria-label="Seller based in">
+      <span class="cb-seg-l mono">Seller based in</span>
+      <button type="button" role="radio" data-home="USA" aria-checked="true">US</button>
+      <button type="button" role="radio" data-home="GBR" aria-checked="false">UK</button>
+    </div>
+    <button type="button" class="cb-btn" id="cb-open-method" aria-haspopup="dialog">Method &amp; sources</button>
+    <a class="cb-btn cb-btn-quiet" href="../../projects/cross-border-commerce.html">Case study</a>
+  </div>
+</header>
+
+<main id="cb-main" class="cb-main">
+  <section class="cb-finding" aria-labelledby="cb-finding-h">
+    <div class="cb-finding-text">
+      <span class="cb-k mono">Key finding</span>
+      <h2 id="cb-finding-h" class="cb-headline">…</h2>
+    </div>
+    <dl class="cb-kpis" id="cb-kpis"></dl>
+  </section>
+
+  <div class="cb-grid">
+    <!-- 1. Prioritisation -->
+    <section class="cb-panel cb-rank" aria-labelledby="cb-rank-h">
+      <header class="cb-ph">
+        <h2 id="cb-rank-h"><span class="cb-n">1</span>Which markets to investigate first</h2>
+        <p class="cb-cap">Score 0–100 = weighted percentile ranks: where merchant demand meets friction that infrastructure can remove. A shortlist to investigate, not a launch decision: provider feasibility (licensing, payouts, FX controls) is not scored.</p>
+      </header>
+      <div class="cb-weights">
+        <label class="cb-scheme"><span class="mono">Weighting</span>
+          <select id="cb-scheme" aria-label="Weighting scheme"></select>
+        </label>
+        <div class="cb-sliders" id="cb-sliders"></div>
+      </div>
+      <div class="cb-legend" id="cb-legend" aria-hidden="true"></div>
+      <div class="cb-table-head mono" aria-hidden="true">
+        <span>#</span><span>Market</span><span>Score build-up</span><span class="r">Score</span><span class="r" title="Share of 10,000 random weightings in which the market ranks in the top 8">Top-8 robustness</span>
+      </div>
+      <ol class="cb-rows" id="cb-rows" aria-label="Ranked markets"></ol>
+      <p class="cb-foot" id="cb-rank-foot"></p>
+    </section>
+
+    <!-- 2. Market profile -->
+    <section class="cb-panel cb-profile" aria-labelledby="cb-prof-h" aria-live="polite">
+      <header class="cb-ph">
+        <h2 id="cb-prof-h"><span class="cb-n">2</span><span id="cb-prof-name">Market</span></h2>
+        <p class="cb-cap" id="cb-prof-cap"></p>
+      </header>
+      <div id="cb-prof-body"></div>
+    </section>
+
+    <!-- 3. Merchant economics -->
+    <section class="cb-panel cb-sim" aria-labelledby="cb-sim-h">
+      <header class="cb-ph">
+        <h2 id="cb-sim-h"><span class="cb-n">3</span>When does it pay for the merchant?</h2>
+        <p class="cb-cap"><span class="cb-hyp mono">Hypothetical</span> Status quo cross-border set-up (A) vs a merchant-of-record or modular arrangement (B). Not any provider's prices or results.</p>
+      </header>
+      <label class="cb-scheme cb-preset"><span class="mono">Merchant profile</span>
+        <select id="cb-preset" aria-label="Merchant profile preset"></select>
+      </label>
+      <p class="cb-preset-note" id="cb-preset-note"></p>
+      <div class="cb-out" id="cb-out"></div>
+      <figure class="cb-bridge">
+        <figcaption class="mono">What changes from A to B · USD per month</figcaption>
+        <div id="cb-bridge"></div>
+      </figure>
+      <details class="cb-inputs" id="cb-inputs-wrap" open>
+        <summary>Assumptions <span class="muted">(edit any value)</span></summary>
+        <div id="cb-inputs"></div>
+      </details>
+    </section>
+  </div>
+
+  <section class="cb-next" aria-labelledby="cb-next-h">
+    <h2 id="cb-next-h" class="mono">Next action</h2>
+    <p id="cb-next"></p>
+  </section>
+</main>
+
+<footer class="cb-legal">
+  Independent portfolio project by Yernur Galym, built from public World Bank, OECD and Eurostat data retrieved 8 December 2026. Not affiliated with, commissioned or endorsed by any payments, tax or merchant-of-record provider. Commercial figures in the simulator are hypothetical. Not tax or legal advice.
+</footer>
+
+<div class="cb-tip" id="cb-tip" role="tooltip" hidden></div>
+
+<dialog class="cb-method" id="cb-method" aria-labelledby="cb-method-h">
+  <div class="cb-method-in">
+    <header class="cb-method-head">
+      <h2 id="cb-method-h">Method &amp; sources</h2>
+      <button type="button" class="cb-btn" id="cb-close-method">Close</button>
+    </header>
+    <div id="cb-method-body"></div>
+  </div>
+</dialog>
+
+<noscript><p class="cb-noscript">This dashboard needs JavaScript. The data and method are documented in <a href="docs/METHODOLOGY.md">docs/METHODOLOGY.md</a> and <a href="data/markets.csv">data/markets.csv</a>.</p></noscript>
+
+<script src="data/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/ranking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

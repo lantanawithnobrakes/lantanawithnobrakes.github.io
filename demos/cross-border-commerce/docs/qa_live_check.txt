@@ -1,0 +1,70 @@
+== Live re-query vs snapshot ==
+OK  IND fin26b 2024: snapshot 16.211 live 16.2113298342092
+OK  IND fin10 2024: snapshot 4.648 live 4.64849181636346
+OK  IND HFCE 2025: snapshot 2.242e+12 live 2241942710882.95
+OK  BRA fin26b 2024: snapshot 41.693 live 41.6925773438956
+OK  BRA fin10 2024: snapshot 43.534 live 43.5335243220219
+OK  BRA HFCE 2025: snapshot 1.446e+12 live 1446379111361.04
+OK  SAU fin26b 2024: snapshot 56.165 live 56.1646409156835
+OK  SAU fin10 2024: snapshot 30.127 live 30.1272214877767
+OK  SAU HFCE 2025: snapshot 5.899e+11 live 589870666666.667
+OK  IDN fin26b 2024: snapshot 26.304 live 26.3036469679479
+OK  IDN fin10 2024: snapshot 5.913 live 5.91311370666625
+OK  IDN HFCE 2025: snapshot 7.984e+11 live 798424917156.092
+OK  POL fin26b 2024: snapshot 49.914 live 49.9136750170194
+OK  POL fin10 2024: snapshot 20.294 live 20.2935229962432
+OK  POL HFCE 2025: snapshot 5.999e+11 live 599853478549.412
+OK  TUR fin26b 2024: snapshot 41.577 live 41.5767904558874
+OK  TUR fin10 2024: snapshot 43.671 live 43.6707132161378
+OK  TUR HFCE 2025: snapshot 8.738e+11 live 873800672532.763
+OK  ARG fin26b 2024: snapshot 36.396 live 36.3956017332487
+OK  ARG fin10 2024: snapshot 29.912 live 29.9115063097243
+OK  ARG HFCE 2025: snapshot 4.781e+11 live 478050152798.815
+OK  DEU fin26b 2021: snapshot 59.639 live 59.6394690406623
+OK  DEU fin10 2021: snapshot 56.515 live 56.5153619369921
+OK  DEU HFCE 2025: snapshot 2.687e+12 live 2686936052837.25
+OK  GBR fin26b 2021: snapshot 64.417 live 64.416637554531
+OK  GBR fin10 2021: snapshot 62.107 live 62.1073086076946
+OK  GBR HFCE 2025: snapshot 2.419e+12 live 2419090190318.24
+OK  JPN fin26b 2021: snapshot 52.512 live 52.5118122676743
+OK  JPN fin10 2021: snapshot 69.665 live 69.6646760652788
+OK  JPN HFCE 2024: snapshot 2.224e+12 live 2223618595019.91
+OK  POL DSTRI 2025: snapshot 0.2415665239095688 live 0.2415665239095688
+OK  TUR DSTRI 2025: snapshot 0.3257989585399628 live 0.3257989585399628
+OK  ARG DSTRI 2025: snapshot 0.2996449172496796 live 0.2996449172496796
+OK  BRA DSTRI 2025: snapshot 0.1434717327356339 live 0.1434717327356339
+OK  CHN DSTRI 2025: snapshot 0.2861581444740295 live 0.2861581444740295
+OK  IND DSTRI 2025: snapshot 0.2825730741024017 live 0.2825730741024017
+OK  IDN DSTRI 2025: snapshot 0.2896749377250671 live 0.2896749377250671
+OK  SAU DSTRI 2025: snapshot 0.2681303024291992 live 0.2681303024291992
+-- 38 match, 0 differ
+
+== External links ==
+200  https://api.worldbank.org/v2/country/all/indicator/NE.CON.PRVT.CD?format=json
+200  https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json
+200  https://api.worldbank.org/v2/country/all/indicator/fin10?source=28&format=json
+200  https://api.worldbank.org/v2/country/all/indicator/fin26b?source=28&format=json
+200  https://api.worldbank.org/v2/country/all/indicator/fin27b.s?source=28&format=json
+200  https://cbic-gst.gov.in/hindi/pdf/e-version-gst-fliers/OIDAR_online%20version_online%20version_20_July_2017.pdf
+200  https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STRI%40DF_STRI_DIGITAL&df[ag]=OECD.TAD.TPD
+200  https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_WHT%40DF_WHT_TREATY&df[ag]=OECD.CTP.TPS
+ERR  https://data.worldbank.org/indicator/NE.CON.PRVT.CD  (HTTP Error 403: Forbidden)
+ERR  https://data.worldbank.org/indicator/SP.POP.TOTL  (HTTP Error 403: Forbidden)
+200  https://digitalservice.gib.gov.tr/
+200  https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ibos
+200  https://ec.europa.eu/eurostat/web/digital-economy-and-society
+ERR  https://github.com/lantanawithnobrakes/lantanawithnobrakes.github.io/blob/main/demos/cross-border-commerce/docs/METHODOLOGY.md  (HTTP Error 404: Not Found)
+ERR  https://github.com/lantanawithnobrakes/lantanawithnobrakes.github.io/blob/main/demos/cross-border-commerce/docs/QA_REPORT.md  (HTTP Error 404: Not Found)
+ERR  https://github.com/lantanawithnobrakes/lantanawithnobrakes.github.io/blob/main/demos/cross-border-commerce/docs/SOURCES.md  (HTTP Error 404: Not Found)
+ERR  https://github.com/lantanawithnobrakes/lantanawithnobrakes.github.io/tree/main/demos/cross-border-commerce  (HTTP Error 404: Not Found)
+ERR  https://lantanawithnobrakes.github.io/projects/cross-border-commerce.html  (HTTP Error 404: Not Found)
+200  https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_WHT@DF_WHT_TREATY,1.0/.GBR+USA.A.WHT_ROY+WHT_TEC....
+200  https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_STRI@DF_STRI_DIGITAL,1.0/all
+200  https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en
+200  https://www.arca.gob.ar/iva/servicios-digitales/reg-percepcion-4240.asp
+200  https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo
+ERR  https://www.linkedin.com/in/yernoontis/  (HTTP Error 999: <none>)
+200  https://www.pajak.go.id/en/about-tax/digital
+200  https://www.pajak.go.id/en/about-tax/spp-tdln
+200  https://www.worldbank.org/en/publication/globalfindex
+200  https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Digital-Economy-Sector-under-VAT-Provisions.pdf

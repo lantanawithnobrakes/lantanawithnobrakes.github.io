@@ -1,0 +1,319 @@
+[
+ {
+  "iso3": "AFG",
+  "variable": "credit_card_pct",
+  "year": 2021,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "AUS",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "AUT",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "BHR",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "BEL",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "CAN",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "CHL",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "CYP",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "CZE",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "DNK",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "EST",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "FIN",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "FRA",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "DEU",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "GRC",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "HKG",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "HUN",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "ISL",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "IRL",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "ISR",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "ITA",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "JPN",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "KOR",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "KWT",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "LVA",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "LTU",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "MDG",
+  "variable": "credit_card_pct",
+  "year": 2011,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "MLT",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "MMR",
+  "variable": "credit_card_pct",
+  "year": 2014,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "NLD",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "NZL",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "NOR",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "PRT",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "RUS",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "SGP",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "SVK",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "SVN",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "ESP",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "SWE",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "CHE",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "TWN",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "TTO",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "TKM",
+  "variable": "credit_card_pct",
+  "year": 2017,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "TKM",
+  "variable": "credit_card_pct",
+  "year": 2011,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "GBR",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "USA",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "URY",
+  "variable": "credit_card_pct",
+  "year": 2024,
+  "action": "exact zero treated as 'not asked' -> missing"
+ },
+ {
+  "iso3": "RUS",
+  "variable": "*",
+  "action": "excluded by judgement: Visa and Mastercard suspended operations in March 2022; extensive EU/UK/US financial sanctions."
+ },
+ {
+  "iso3": "ARE",
+  "name": "United Arab Emirates",
+  "variable": "dstri",
+  "action": "excluded from universe: required variable unavailable (no imputation)"
+ },
+ {
+  "iso3": "BGD",
+  "name": "Bangladesh",
+  "variable": "dstri,wht_royalties_pct,wht_technical_fees_pct",
+  "action": "excluded from universe: required variable unavailable (no imputation)"
+ },
+ {
+  "iso3": "HKG",
+  "name": "Hong Kong SAR, China",
+  "variable": "dstri",
+  "action": "excluded from universe: required variable unavailable (no imputation)"
+ },
+ {
+  "iso3": "IRN",
+  "name": "Iran, Islamic Rep.",
+  "variable": "dstri,wht_royalties_pct,wht_technical_fees_pct",
+  "action": "excluded from universe: required variable unavailable (no imputation)"
+ },
+ {
+  "iso3": "ROU",
+  "name": "Romania",
+  "variable": "dstri",
+  "action": "excluded from universe: required variable unavailable (no imputation)"
+ }
+]

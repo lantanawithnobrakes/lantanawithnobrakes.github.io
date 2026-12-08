@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>JS model parity harness</title></head>
+<body>
+<!-- Runs the browser implementation on the vectors in vectors.js and prints JSON.
+     Driven by tests/test_parity.py through headless Chrome (--dump-dom). -->
+<pre id="out">pending</pre>
+<script src="../data/data.js"></script>
+<script src="../js/model.js"></script>
+<script src="../js/ranking.js"></script>
+<script src="vectors.js"></script>
+<script>
+(function () {
+  var out = { model: [], ranking: {} };
+  try {
+    window.CB_VECTORS.forEach(function (v) {
+      var r = CBModel.compute(v);
+      if (!r.ok) { out.model.push({ ok: false, errors: r.errors }); return; }
+      var bridgeSum = r.bridge.reduce(function (s, b) { return s + b.value; }, 0);
+      out.model.push({ ok: true, A: r.A.contribution, B: r.B.contribution, delta: r.delta,
+        be: r.breakEven.approval, status: r.breakEven.status, maxFee: r.maxFee, maxFee12: r.maxFee12,
+        payback: r.paybackMonths, bridgeSum: bridgeSum });
+    });
+    var meta = CB_DATA.markets.meta, markets = CB_DATA.markets.markets;
+    Object.keys(meta.homes).forEach(function (h) {
+      out.ranking[h] = {};
+      Object.keys(meta.schemes).forEach(function (s) {
+        out.ranking[h][s] = CBRanking.rank(markets, meta.schemes[s], h).map(function (r) {
+          return [r.market.iso3, r.rank, r.score];
+        });
+      });
+    });
+    out.invalid = [
+      CBModel.compute({ aov: 0 }).ok, CBModel.compute({ apprB: 1.2 }).ok, CBModel.compute({ attempts: -5 }).ok,
+      CBModel.compute({ margin: "abc" }).ok, CBModel.compute({ refund: 0.6, cbA: 0.5 }).ok
+    ];
+  } catch (e) { out.error = String(e && e.stack || e); }
+  document.getElementById("out").textContent = JSON.stringify(out);
+})();
+</script>
+</body></html>

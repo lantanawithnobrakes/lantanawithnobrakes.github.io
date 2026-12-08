@@ -1,0 +1,83 @@
+{
+  "retrieved_utc": "2026-12-08T17:03:29+00:00",
+  "files": [
+    {
+      "file": "wb_wdi_SP.POP.TOTL.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2015:2025&source=2",
+      "bytes": 588710,
+      "sha256_uncompressed": "9742c9aeaaed337bc05f628d7be5ecf704e720639adbaa74264acb9ad00dfa77"
+    },
+    {
+      "file": "wb_wdi_SP.POP.0014.TO.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.0014.TO.ZS?format=json&per_page=20000&date=2015:2025&source=2",
+      "bytes": 709649,
+      "sha256_uncompressed": "3cbf589b76b112ea4d4aea618e16ab2d312e064f8ffe90e6756b628a4dd562ce"
+    },
+    {
+      "file": "wb_wdi_NE.CON.PRVT.CD.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.CON.PRVT.CD?format=json&per_page=20000&date=2015:2025&source=2",
+      "bytes": 754658,
+      "sha256_uncompressed": "6dee3270a549c924dc8b8f8b37756a56bd4d0ec299a4952880d168ec6953ea52"
+    },
+    {
+      "file": "wb_wdi_IT.NET.USER.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=20000&date=2015:2025&source=2",
+      "bytes": 692014,
+      "sha256_uncompressed": "054fa3dc2e931b5fb92ca5c20ae29e34d1d57a87c6b364dbb7d5e608d1fdbeeb"
+    },
+    {
+      "file": "wb_findex_fin26b.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/fin26b?format=json&per_page=20000&source=28",
+      "bytes": 256755,
+      "sha256_uncompressed": "243ee82dfd82cb4a9c954f7b90c9731018469609515fddd368052075d8f40d44"
+    },
+    {
+      "file": "wb_findex_fin10.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/fin10?format=json&per_page=20000&source=28",
+      "bytes": 218246,
+      "sha256_uncompressed": "30ce282706f06d26a160f6cbd983e3b70727b7faf3c278fc53ea60a06e628bac"
+    },
+    {
+      "file": "wb_findex_fin2.t.d.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/fin2.t.d?format=json&per_page=20000&source=28",
+      "bytes": 220983,
+      "sha256_uncompressed": "a9d6f2151f8e9a63e7d17753133443cec44e027862ae1264d4c07eed335359e7"
+    },
+    {
+      "file": "wb_findex_fin27b.s.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/fin27b.s?format=json&per_page=20000&source=28",
+      "bytes": 277091,
+      "sha256_uncompressed": "ddd4f83c3b63548695a7e04f083d1e3a4cd46c163d5966333e1bf7f9dc2afa41"
+    },
+    {
+      "file": "wb_countries.json",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "bytes": 113954,
+      "sha256_uncompressed": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+    },
+    {
+      "file": "oecd_dstri.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_STRI@DF_STRI_DIGITAL,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 2663797,
+      "sha256_uncompressed": "dea8baceba7aa62d8a7029dc0ed201c2c661e46182d6b76f0b52421984f3d829"
+    },
+    {
+      "file": "oecd_wht_standard.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_WHT@DF_WHT_STANDARD,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 681493,
+      "sha256_uncompressed": "081c3b6f750c9e7bdf66f04ff3a0e7164af48dd7b78c3b84810d551794a652f3"
+    },
+    {
+      "file": "oecd_wht_treaty_gbr_usa.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_WHT@DF_WHT_TREATY,1.0/.GBR+USA.A.WHT_ROY+WHT_TEC....?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 221063,
+      "sha256_uncompressed": "fc9e673a4bba3c04ee007c142da79c2cc3cf476b5a583e690afb013d1b000e90"
+    },
+    {
+      "file": "eurostat_isoc_ec_ibos.json",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ibos?format=JSON&lang=EN&ind_type=IND_TOTAL&unit=PC_IND&unit=PC_IND_BUY3&indic_is=I_BPG_WRLD&indic_is=I_BPG_FOR&indic_is=I_BPG_EU&indic_is=I_BPG_DOM",
+      "bytes": 18639,
+      "sha256_uncompressed": "2237c7f495472173073b96ee94deaf7a47faf4538f9d92fef34a4ea9db546eab"
+    }
+  ]
+}
